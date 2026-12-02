@@ -52,6 +52,10 @@ window.GAMSSI_LOCK = {
     --gold:#a8812f;
     --gold-soft:#fdf6dc;
     --gold-line:#f2e4b6;
+    --ice:#4f7d95;
+    --ice-ink:#3d667c;
+    --ice-soft:#eef6fa;
+    --ice-line:#d3e6ef;
     --lemon:#fdf3bf;
     --radius:26px;
     --shadow:0 1px 0 rgba(255,255,255,.92) inset, 0 2px 4px rgba(150,120,50,.05), 0 14px 30px -12px rgba(120,95,35,.17);
@@ -452,7 +456,7 @@ window.GAMSSI_LOCK = {
   .deliveries{
     margin-top:16px;
     display:grid;
-    grid-template-columns:repeat(auto-fit, minmax(230px, 1fr));
+    grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));
     gap:10px;
   }
   .delivery{
@@ -674,6 +678,116 @@ window.GAMSSI_LOCK = {
   .card h3 + .tiny{margin-top:4px;}
   .deliveries{margin-top:14px;}
 
+  /* ---------- 냉장고 & 장보기 ---------- */
+  .shop-card{
+    background:
+      radial-gradient(130% 120% at 100% 0%, rgba(254,245,195,.55) 0%, rgba(254,245,195,0) 58%),
+      linear-gradient(180deg, #fffef8, #fffdf2);
+    border-color:var(--gold-line);
+  }
+  .shop-row{
+    display:flex; flex-wrap:wrap; align-items:center;
+    gap:14px 18px;
+  }
+  .shop-lead{display:flex; align-items:center; gap:12px; min-width:0; flex:0 1 auto;}
+  .shop-lead h3{font-size:16.5px;}
+  .shop-lead .shop-sub{font-size:12px; color:var(--ink-faint); margin-top:2px;}
+  .shop-list{
+    display:flex; flex-wrap:wrap; align-items:center; gap:8px;
+    flex:1 1 240px; min-width:0;
+    margin:0; padding:0; list-style:none;
+  }
+  .shop-item{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:7px 13px 7px 11px;
+    border-radius:999px;
+    background:#fff;
+    border:1.5px solid var(--line);
+    color:var(--ink);
+    font-size:13.5px; font-weight:700; letter-spacing:-.01em;
+    box-shadow:0 1px 0 rgba(255,255,255,.95) inset, 0 4px 10px -8px rgba(120,95,35,.35);
+  }
+  .shop-item .box{
+    flex:0 0 15px; width:15px; height:15px;
+    border-radius:5px;
+    border:1.6px solid #e6d5b1;
+    background:#fff;
+  }
+  .shop-item.lead{
+    background:linear-gradient(180deg, #fff8f4, var(--coral-soft));
+    border-color:var(--coral);
+    color:var(--coral-deep);
+    box-shadow:0 1px 0 rgba(255,255,255,.95) inset, 0 8px 16px -10px rgba(196,66,46,.55);
+  }
+  .shop-item.lead .box{border-color:#f0b7a5; background:#fff;}
+  .shop-item .rank{
+    font-size:10px; font-weight:800; letter-spacing:.03em;
+    color:#fff; background:var(--coral);
+    border-radius:999px; padding:1px 7px 2px;
+  }
+  .shop-empty{font-size:13px; color:var(--ink-soft); flex:1 1 200px;}
+  .shop-hint{
+    margin-left:auto;
+    font-size:12px; color:var(--ink-faint);
+    display:inline-flex; align-items:center; gap:6px;
+  }
+
+  .fridge-card .tiny{margin-top:4px;}
+  .pill-link{text-decoration:none; transition:background .15s, color .15s, border-color .15s;}
+  .pill-link:hover, .pill-link:focus-visible{background:var(--sage-soft); color:#4f6f4a; border-color:var(--sage-line);}
+
+  .fridge-groups{
+    margin-top:14px;
+    display:grid;
+    align-items:start;
+    grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));
+    gap:9px;
+  }
+  .fridge-group{
+    padding:11px 12px 12px;
+    background:#fffef8;
+    border:1px solid var(--line);
+    border-radius:16px;
+    box-shadow:0 1px 0 rgba(255,255,255,.95) inset, 0 4px 12px -10px rgba(120,95,35,.22);
+  }
+  .fridge-group .g-head{
+    display:flex; align-items:center; gap:6px;
+    margin-bottom:8px;
+    font-size:11.5px; font-weight:800; letter-spacing:.02em;
+    color:var(--ink-soft);
+  }
+  .fridge-group .g-head .g-ico{font-size:13px; line-height:1;}
+  .fridge-group .g-head .g-count{color:var(--ink-faint); font-weight:700;}
+  .tags{display:flex; flex-wrap:wrap; gap:5px;}
+  .tag{
+    display:inline-block;
+    max-width:100%;
+    padding:4px 9px;
+    border-radius:11px;
+    background:#fffdf2;
+    border:1px solid var(--line);
+    color:var(--ink);
+    font-size:12.5px; font-weight:600; line-height:1.35;
+    letter-spacing:-.01em;
+    word-break:keep-all;
+  }
+  .fridge-group.sage .tag{background:var(--sage-soft); border-color:var(--sage-line); color:#41603d;}
+  .fridge-group.meat .tag{background:var(--coral-soft); border-color:var(--coral-line); color:var(--coral-deep);}
+  .fridge-group.ice .tag{background:var(--ice-soft); border-color:var(--ice-line); color:var(--ice-ink);}
+  .fridge-group.gold .tag{background:var(--gold-soft); border-color:var(--gold-line); color:#7d5f20;}
+
+  .fridge-note{
+    display:flex; align-items:flex-start; gap:8px;
+    margin-top:10px;
+    padding:9px 13px;
+    background:linear-gradient(180deg, #fffdf3, var(--gold-soft));
+    border:1px dashed var(--gold-line);
+    border-radius:14px;
+    font-size:12.5px; font-weight:650; color:#7d5f20;
+  }
+  .fridge-note .n-ico{font-size:14px; line-height:1.3;}
+  .fridge-note[hidden]{display:none;}
+
   /* ---------- 데이터 불러오기 안내 ---------- */
   .data-error{
     margin-top:16px;
@@ -764,6 +878,12 @@ window.GAMSSI_LOCK = {
   /* 접은 화면(갤럭시 Z 폴드 커버 ≈ 340~380px) */
   @media (max-width: 420px){
     .wrap{padding:16px 14px 44px;}
+    .shop-row{gap:10px 12px;}
+    .shop-list{flex-basis:100%;}
+    .shop-hint{display:none;}
+    .shop-item{font-size:13px; padding:6px 12px 6px 10px;}
+    .fridge-groups{grid-template-columns:1fr; gap:8px;}
+    .fridge-group{padding:10px 11px 11px;}
     .masthead{gap:10px; padding-bottom:14px;}
     .brand{gap:10px;}
     .seal{width:44px; height:44px; flex-basis:44px; border-radius:14px; font-size:18px;}
@@ -1044,6 +1164,48 @@ window.GAMSSI_LOCK = {
 
   <div class="data-error" id="dataError" hidden role="status">오늘 데이터를 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.</div>
 
+  <!-- ================= 1-C. 우리 집 냉장고 & 장보기 ================= -->
+  <section class="section" aria-labelledby="pantry-title" id="pantrySection">
+    <div class="section-head">
+      <span class="sec-ico sage" aria-hidden="true">🧊</span>
+      <h2 id="pantry-title">우리 집 냉장고 &amp; 장보기</h2>
+      <div class="rule"></div>
+      <span class="count" id="pantryCount">재료 0</span>
+    </div>
+
+    <!-- data/daily.json 의 shopping_list · fridge 로 채워집니다 -->
+    <div class="grid">
+      <article class="card shop-card span-12" id="shopCard">
+        <div class="shop-row">
+          <div class="shop-lead">
+            <div class="icon" aria-hidden="true">🛒</div>
+            <div>
+              <h3>장볼 목록</h3>
+              <p class="shop-sub" id="shopSub">장 보러 나가실 때 이 목록만 보면 돼요.</p>
+            </div>
+          </div>
+          <ul class="shop-list" id="shopList" aria-live="polite"></ul>
+          <p class="shop-empty" id="shopEmpty" hidden>지금은 장볼 게 없어요 🎉</p>
+          <span class="shop-hint">더 필요한 게 있으면 채팅으로 알려주세요 🧺</span>
+        </div>
+      </article>
+
+      <article class="card fridge-card span-12" id="fridgeCard">
+        <div class="card-top">
+          <div class="icon sage" aria-hidden="true">🧊</div>
+          <a class="pill sage pill-link" href="recipes.html">레시피북에서 메뉴 보기 <span aria-hidden="true">→</span></a>
+        </div>
+        <h3>우리 집 냉장고 · 팬트리</h3>
+        <p class="tiny">지금 있는 재료 그대로, 오늘 저녁이나 내일 아침에 만들 수 있는 메뉴예요.</p>
+        <div class="fridge-groups" id="fridgeGroups"></div>
+        <p class="fridge-note" id="fridgeNote" hidden>
+          <span class="n-ico" aria-hidden="true">💡</span>
+          <span id="fridgeNoteText"></span>
+        </p>
+      </article>
+    </div>
+  </section>
+
   <!-- ================= 1-B. 진행 중인 일 ================= -->
   <section class="section" aria-labelledby="watch-title">
     <div class="section-head">
@@ -1269,6 +1431,101 @@ window.GAMSSI_LOCK = {
     });
   }
 
+  function renderPantry(data) {
+    var f = (data && typeof data.fridge === 'object' && data.fridge) ? data.fridge : null;
+    var shopItems = ((data && Array.isArray(data.shopping_list)) ? data.shopping_list : [])
+      .filter(function (v) { return typeof v === 'string' && v.trim(); });
+
+    /* --- 장볼 목록 --- */
+    var shopList = document.getElementById('shopList');
+    if (shopList) {
+      clear(shopList);
+      shopItems.forEach(function (text, i) {
+        var li = make('li', 'shop-item' + (i === 0 ? ' lead' : ''));
+        var bx = make('span', 'box');
+        bx.setAttribute('aria-hidden', 'true');
+        li.appendChild(bx);
+        li.appendChild(make('span', 'shop-text', text));
+        if (i === 0) { li.appendChild(make('span', 'rank', '1순위')); }
+        shopList.appendChild(li);
+      });
+    }
+    var shopEmpty = document.getElementById('shopEmpty');
+    if (shopEmpty) { shopEmpty.hidden = shopItems.length > 0; }
+    var shopSub = document.getElementById('shopSub');
+    if (shopSub) {
+      shopSub.textContent = shopItems.length
+        ? '장 보러 나가실 때 이 목록만 보면 돼요.'
+        : '장 볼 것을 말씀해 주시면 여기에 담아 둘게요.';
+    }
+
+    /* --- 냉장고·냉동실 --- */
+    var box = document.getElementById('fridgeGroups');
+    var groups = [];
+    if (f) {
+      var frz = (f.freezer && typeof f.freezer === 'object') ? f.freezer
+        : ((f.seafood_and_broth && typeof f.seafood_and_broth === 'object') ? f.seafood_and_broth : {});
+      groups = [
+        { tone: 'sage', ico: '🥬', name: '채소·신선', items: f.veggies },
+        { tone: 'meat', ico: '🥩', name: '육류·단백질', items: f.proteins },
+        { tone: 'ice', ico: '🦐', name: '해물·건어물', items: [].concat(frz.seafood || [], frz.broth || []) },
+        { tone: 'ice', ico: '🥟', name: '냉동 간편식·빵', items: [].concat(frz.convenience || [], frz.bakery || [], frz.snack || [], frz.dessert || []) },
+        { tone: 'ice', ico: '🫐', name: '냉동 채소·과일', items: frz.produce },
+        { tone: 'gold', ico: '🧀', name: '치즈·유제품', items: f.dairy },
+        { tone: 'gold', ico: '🍜', name: '면류·기타', items: f.noodles },
+        { tone: 'gold', ico: '🥫', name: '팬트리·상온', items: f.pantry },
+        { tone: 'gold', ico: '🧂', name: '소스·양념', items: f.sauces }
+      ].map(function (g) {
+        g.items = (Array.isArray(g.items) ? g.items : []).filter(function (x) {
+          return typeof x === 'string' && x.trim();
+        });
+        return g;
+      }).filter(function (g) { return g.items.length; });
+    }
+
+    var total = 0;
+    if (box) {
+      clear(box);
+      groups.forEach(function (g) {
+        total += g.items.length;
+        var group = make('div', 'fridge-group ' + g.tone);
+        var head = make('div', 'g-head');
+        var ico = make('span', 'g-ico', g.ico);
+        ico.setAttribute('aria-hidden', 'true');
+        head.appendChild(ico);
+        head.appendChild(make('span', null, g.name));
+        head.appendChild(make('span', 'g-count', g.items.length));
+        group.appendChild(head);
+        var tags = make('div', 'tags');
+        g.items.forEach(function (text) { tags.appendChild(make('span', 'tag', text)); });
+        group.appendChild(tags);
+        box.appendChild(group);
+      });
+    }
+
+    var fridgeCard = document.getElementById('fridgeCard');
+    if (fridgeCard) { fridgeCard.hidden = groups.length === 0; }
+
+    var note = document.getElementById('fridgeNote');
+    if (note) {
+      if (f && f.note && String(f.note).trim()) {
+        setText('fridgeNoteText', f.note);
+        note.hidden = false;
+      } else {
+        note.hidden = true;
+      }
+    }
+
+    var section = document.getElementById('pantrySection');
+    if (section) {
+      section.hidden = (groups.length === 0 && shopItems.length === 0);
+    }
+    var parts = [];
+    if (total) { parts.push('재료 ' + total); }
+    if (shopItems.length) { parts.push('장볼 ' + shopItems.length); }
+    setText('pantryCount', parts.join(' · ') || '정리 중');
+  }
+
   function renderRoutines(list) {
     var grid = document.getElementById('routineGrid');
     if (!grid) { return; }
@@ -1428,6 +1685,7 @@ window.GAMSSI_LOCK = {
     renderHeader(data);
     renderBadges(data.badges);
     renderOngoing(data.ongoing);
+    renderPantry(data);
     renderRoutines(data.routines);
     renderWeather(data.weather);
     renderDeliveries(data.deliveries);

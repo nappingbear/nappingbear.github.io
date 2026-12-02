@@ -447,6 +447,7 @@ window.GAMSSI_LOCK = {
     font-weight:600;
   }
   .rain-note .um{font-size:17px;}
+  .rain-note[hidden]{display:none;}
 
   .deliveries{
     margin-top:16px;
@@ -1272,7 +1273,7 @@ window.GAMSSI_LOCK = {
     var grid = document.getElementById('routineGrid');
     if (!grid) { return; }
     var anchor = grid.firstElementChild;               // 레시피북 카드(디자인 자산)
-    var baseCount = grid.querySelectorAll(':scope > .card').length;
+    var baseCount = grid.children.length;                   // 정적 카드(레시피북) 수
     var items = Array.isArray(list) ? list : [];
     setText('routineCount', baseCount + items.length);
 
@@ -1434,9 +1435,13 @@ window.GAMSSI_LOCK = {
     LINES = [data.greeting]
       .concat(Array.isArray(data.greeting_more) ? data.greeting_more : [])
       .filter(function (line) { return typeof line === 'string' && line; });
-    if (bubbleText && LINES.length) {
-      lineIdx = Math.floor(Math.random() * LINES.length);
-      bubbleText.textContent = LINES[lineIdx];
+    if (bubbleText) {
+      if (LINES.length) {
+        lineIdx = Math.floor(Math.random() * LINES.length);
+        bubbleText.textContent = LINES[lineIdx];
+      } else {
+        bubbleText.textContent = '오늘도 좋은 하루 보내세요 🌷';
+      }
     }
   }
 

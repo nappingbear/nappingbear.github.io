@@ -700,12 +700,52 @@ window.GAMSSI_LOCK = {
   @keyframes dayGlow{0%,100%{opacity:.55;} 50%{opacity:1;}}
 
   /* ---------- Responsive ---------- */
+
+  /* 넓은 폰·좁은 창: 말풍선과 칩은 한 줄씩 */
   @media (max-width: 880px){
-    .hero-bar{gap:14px;}
+    .hero-bar{gap:12px 16px;}
     .bubble{flex:1 1 100%;}
     .chips{flex:1 1 100%;}
   }
-  @media (max-width: 760px){
+
+  /* 펼친 화면(갤럭시 Z 폴드 메인 ≈ 680~820px): 2열 유지 + 오늘 요약 2단 */
+  @media (min-width: 621px) and (max-width: 880px){
+    .wrap{padding:clamp(18px, 3vw, 28px) clamp(16px, 2.6vw, 24px) 48px;}
+    .masthead{gap:12px 16px; padding-bottom:16px;}
+    .room-wrap{height:clamp(260px, 38vh, 380px);}
+    .room-img{object-position:50% 44%;}
+    .hero-bar{padding:18px clamp(16px, 2.4vw, 22px);}
+    .grid{gap:12px;}
+    .card{padding:clamp(16px, 2.2vw, 20px);}
+    .section{margin-top:clamp(22px, 3vw, 30px);}
+    .today-inner{
+      display:grid;
+      grid-template-columns:1.05fr .95fr;
+      grid-template-areas:
+        "head head"
+        "weather deliveries"
+        "rain deliveries"
+        "attrib attrib";
+      gap:12px 14px;
+      padding:clamp(16px, 2.2vw, 20px);
+    }
+    .today-head{grid-area:head; margin-bottom:2px;}
+    .weather{grid-area:weather;}
+    .weather-facts{min-width:0; gap:7px 8px;}
+    .fact{white-space:normal;}
+    .rain-note{grid-area:rain; margin-top:0; font-size:13px; padding:9px 12px;}
+    .deliveries{grid-area:deliveries; margin-top:0; grid-template-columns:1fr; align-content:start;}
+    .attrib{grid-area:attrib; margin-top:0;}
+  }
+
+  /* 2단이 빠듯한 폭에서는 날씨를 위아래로 쌓아 칩이 넘치지 않게 */
+  @media (min-width: 621px) and (max-width: 744px){
+    .weather{flex-direction:column; align-items:stretch; gap:10px;}
+    .temp{justify-content:flex-start;}
+  }
+
+  /* 한 열 폭(접은 화면 포함) */
+  @media (max-width: 620px){
     .span-6{grid-column:span 12;}
     .masthead{align-items:flex-start;}
     .stamp{text-align:left;}
@@ -715,14 +755,38 @@ window.GAMSSI_LOCK = {
     .memo-add button{padding:11px 16px;}
     .card:hover{transform:none;}
   }
+
+  /* 접은 화면(갤럭시 Z 폴드 커버 ≈ 340~380px) */
   @media (max-width: 420px){
-    .brand{gap:11px;}
-    .seal{width:46px; height:46px; flex-basis:46px; border-radius:15px; font-size:19px;}
-    .memo-add{flex-wrap:nowrap;}
-    .fact{font-size:12px;}
-    .bubble{padding:11px 13px 11px 11px;}
+    .wrap{padding:16px 14px 44px;}
+    .masthead{gap:10px; padding-bottom:14px;}
+    .brand{gap:10px;}
+    .seal{width:44px; height:44px; flex-basis:44px; border-radius:14px; font-size:18px;}
+    h1{font-size:clamp(19px, 5.4vw, 21px);}
+    .stamp{font-size:12px;}
+    .stamp strong{font-size:13px;}
+    .room-wrap{height:clamp(190px, 50vw, 250px);}
+    .hero-bar{padding:14px 12px 13px; gap:10px;}
+    .bubble{padding:10px 12px 10px 10px; gap:10px;}
     .bubble-text{font-size:14px;}
     .bubble-avatar{flex-basis:38px; width:38px; height:38px; border-radius:13px;}
+    .bubble::before{left:72%;}
+    .chips{gap:6px;}
+    .chip{font-size:11.5px; padding:5px 10px; gap:5px;}
+    .section{margin-top:22px;}
+    .section-head{gap:8px;}
+    .section-head h2{font-size:12px; letter-spacing:0.07em;}
+    .card{padding:16px 15px;}
+    .card h3{font-size:16px;}
+    .today-inner{padding:15px 14px;}
+    .fact{font-size:12px; padding:4px 9px;}
+    .next{flex-wrap:wrap; row-gap:7px;}
+    .memo-add{gap:7px;}
+    .memo-add input{font-size:13.5px; padding:10px 12px;}
+    .memo-add button{padding:10px 15px;}
+    .memo-title h3{font-size:16px;}
+    .deliveries{grid-template-columns:1fr;}
+    footer .made{flex-wrap:wrap;}
   }
   @media (prefers-reduced-motion: reduce){
     *{animation:none !important; transition:none !important;}

@@ -299,6 +299,25 @@ window.GAMSSI_LOCK = {
   }
   footer .made{display:flex;justify-content:space-between;gap:10px;font-weight:600;color:var(--ink)}
   footer p{margin:6px 0 0}
+  /* ---------- 펼친 화면(갤럭시 Z 폴드 메인 ≈ 680~820px): 카드 2열 ---------- */
+  @media (min-width: 640px){
+    .wrap{max-width:820px;padding:0 18px}
+    main#menuList{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:12px;
+      align-items:start;
+    }
+    main#menuList .card{margin:0}
+  }
+  /* ---------- 접은 화면(≈ 340~380px) ---------- */
+  @media (max-width: 380px){
+    .wrap{padding:0 12px}
+    h1{font-size:20px}
+    .count{font-size:11px;padding:3px 8px}
+    .card-head h2{font-size:16px}
+    .search-row input{font-size:15px}
+  }
   @media print{
     header.top{position:static;-webkit-backdrop-filter:none;backdrop-filter:none}
     .chips,.search-row,.clear,.actions{display:none}

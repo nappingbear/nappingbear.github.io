@@ -1,0 +1,1298 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fff9d6">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="아침메뉴 레시피북">
+<meta name="application-name" content="아침메뉴 레시피북">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<script>
+/* ===== 잠금 비밀번호 설정 =========================================
+   비밀번호를 바꾸려면 아래 hash 를 새 비밀번호의 SHA-256 값으로 바꾸고
+   version 을 v2, v3 … 로 올려 주세요. version 이 바뀌면
+   '이 기기에서 기억하기'로 열어 둔 기기도 다시 잠깁니다.
+   지금은 임시 비밀번호로 잠겨 있어요.
+   ================================================================= */
+window.GAMSSI_LOCK = {
+  hash: "0ece2784eec73d4d46899f5f57dabb898323c67746e51f7ba10b171a7dd1c7ef",
+  version: "v1",
+  length: 6
+};
+</script>
+
+<meta name="theme-color" content="#fff9d6">
+<meta name="format-detection" content="telephone=no">
+<title>아침메뉴 레시피북 · 감씨</title>
+<style>
+  :root{
+    --bg:#fbf6ef;
+    --card:#ffffff;
+    --ink:#2b2620;
+    --ink-soft:#736759;
+    --line:#eee2d4;
+    --accent:#d9663d;
+    --accent-ink:#a8471f;
+    --accent-soft:#fdeee6;
+    --green:#4f7a5b;
+    --green-soft:#eaf3ec;
+    --gold:#b98a2f;
+    --gold-soft:#f8efdb;
+    --accent-line:#f2d3c3;
+    --header-bg:rgba(251,246,239,.92);
+    --shadow:0 1px 2px rgba(80,60,40,.05), 0 8px 24px rgba(80,60,40,.06);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#161311;
+      --card:#211d19;
+      --ink:#f4ede4;
+      --ink-soft:#b6a99b;
+      --line:#342c25;
+      --accent:#f08a5f;
+      --accent-ink:#ffb08c;
+      --accent-soft:#3a271e;
+      --green:#93c4a1;
+      --green-soft:#22302a;
+      --gold:#e0b463;
+      --gold-soft:#3a3122;
+      --accent-line:#5b3b2b;
+      --header-bg:rgba(22,19,17,.92);
+      --shadow:0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25);
+    }
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","맑은 고딕","Noto Sans KR",system-ui,sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    padding-bottom:calc(24px + env(safe-area-inset-bottom));
+    word-break:keep-all;
+    overflow-wrap:break-word;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:0 14px}
+
+  /* header */
+  header.top{
+    position:sticky;top:0;z-index:20;
+    background:var(--header-bg);
+    -webkit-backdrop-filter:saturate(1.4) blur(12px);
+    backdrop-filter:saturate(1.4) blur(12px);
+    border-bottom:1px solid var(--line);
+    padding-top:calc(12px + env(safe-area-inset-top));
+  }
+  .head-row{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+  .eyebrow{margin:0 0 2px;font-size:12px;letter-spacing:.04em;color:var(--ink-soft)}
+  h1{margin:0;font-size:22px;line-height:1.3;letter-spacing:-.02em}
+  h1 .emoji{font-size:20px}
+  .count{
+    flex:none;margin-top:4px;font-size:12px;color:var(--ink-soft);
+    background:var(--card);border:1px solid var(--line);border-radius:999px;
+    padding:4px 10px;box-shadow:var(--shadow);white-space:nowrap;
+  }
+  .count b{color:var(--accent-ink);font-size:13px}
+
+  .search-row{position:relative;margin:12px 0 10px}
+  .search-row input{
+    width:100%;appearance:none;font:inherit;font-size:16px;
+    background:var(--card);color:var(--ink);
+    border:1px solid var(--line);border-radius:14px;
+    padding:11px 42px 11px 38px;box-shadow:var(--shadow);
+  }
+  .search-row input::placeholder{color:var(--ink-soft);opacity:.85}
+  .search-row input:focus{outline:2px solid var(--accent);outline-offset:1px}
+  .search-ico{position:absolute;left:13px;top:50%;transform:translateY(-50%);font-size:15px;opacity:.6;pointer-events:none}
+  .clear{
+    position:absolute;right:6px;top:50%;transform:translateY(-50%);
+    border:0;background:transparent;color:var(--ink-soft);
+    font-size:17px;padding:6px 8px;border-radius:10px;cursor:pointer;display:none;
+  }
+  .clear.show{display:block}
+
+  .chips{
+    display:flex;gap:7px;overflow-x:auto;padding:0 0 11px;
+    scrollbar-width:none;-ms-overflow-style:none;
+  }
+  .chips::-webkit-scrollbar{display:none}
+  .chip{
+    flex:none;font:inherit;font-size:13.5px;font-weight:600;
+    color:var(--ink-soft);background:var(--card);
+    border:1px solid var(--line);border-radius:999px;
+    padding:7px 13px;cursor:pointer;white-space:nowrap;
+    transition:background .15s,color .15s,border-color .15s;
+  }
+  .chip[aria-pressed="true"]{
+    background:var(--accent);border-color:var(--accent);color:#fff;
+  }
+  @media (prefers-color-scheme: dark){
+    .chip[aria-pressed="true"]{color:#1c1512}
+  }
+
+  /* notice */
+  .notice{
+    display:flex;gap:9px;align-items:flex-start;
+    margin:14px 0 4px;padding:12px 14px;
+    background:var(--accent-soft);
+    border:1px solid var(--accent-line);
+    border-radius:14px;
+    font-size:13.5px;line-height:1.55;color:var(--ink);
+  }
+  .notice .ni{flex:none;font-size:15px;line-height:1.4}
+  .notice b{color:var(--accent-ink)}
+
+  /* cards */
+  main{padding-top:12px}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:18px;
+    box-shadow:var(--shadow);margin:0 0 12px;overflow:hidden;
+    scroll-margin-top:160px;
+    transition:box-shadow .25s,border-color .25s;
+  }
+  .card.flash{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft),var(--shadow)}
+  .card[hidden]{display:none}
+  details{display:block}
+  summary{
+    list-style:none;cursor:pointer;padding:14px 14px 12px;
+    display:block;position:relative;
+  }
+  summary::-webkit-details-marker{display:none}
+  summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+  .card-head{display:flex;gap:11px;align-items:flex-start;padding-right:20px}
+  .ico{
+    flex:none;width:40px;height:40px;border-radius:12px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:21px;background:var(--green-soft);
+  }
+  .card-head h2{margin:0;font-size:17px;line-height:1.4;letter-spacing:-.01em}
+  .card-head .sub{margin:2px 0 0;font-size:12.5px;color:var(--ink-soft);line-height:1.45}
+  .chev{
+    position:absolute;right:12px;top:20px;color:var(--ink-soft);
+    font-size:18px;line-height:1;transition:transform .2s;transform:rotate(90deg);
+  }
+  details[open] .chev{transform:rotate(-90deg)}
+  details[open] summary{border-bottom:1px solid var(--line);margin-bottom:2px}
+  .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;padding-left:51px}
+  .m{
+    display:inline-flex;align-items:center;gap:4px;
+    font-size:12px;font-weight:600;color:var(--ink-soft);
+    background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:3px 8px;
+  }
+  .pill{
+    display:inline-flex;align-items:center;font-size:11.5px;font-weight:700;
+    border-radius:8px;padding:3px 8px;letter-spacing:-.01em;
+  }
+  .pill.low{color:var(--green);background:var(--green-soft)}
+  .pill.quick{color:var(--accent-ink);background:var(--accent-soft)}
+  .pill.easy{color:var(--gold);background:var(--gold-soft)}
+
+  /* guide */
+  .guide{
+    background:var(--card);border:1px solid var(--line);border-radius:18px;
+    box-shadow:var(--shadow);padding:15px 15px 13px;margin:14px 0 14px;
+  }
+  .guide h2{margin:0 0 10px;font-size:15px;letter-spacing:-.01em}
+  .guide ol{list-style:none;counter-reset:g;margin:0;padding:0;display:grid;gap:7px}
+  .guide li{
+    counter-increment:g;position:relative;padding-left:28px;
+    font-size:13.5px;line-height:1.5;display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline;
+  }
+  .guide li::before{
+    content:counter(g);position:absolute;left:0;top:0;
+    width:19px;height:19px;border-radius:50%;background:var(--green-soft);color:var(--green);
+    font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;
+  }
+  .guide li b{font-size:13.5px}
+  .guide li span{color:var(--ink-soft);font-size:12.5px}
+  .guide-note{margin:11px 0 0;font-size:11.5px;line-height:1.55;color:var(--ink-soft)}
+
+  .body{padding:2px 14px 16px}
+  .body h3{
+    display:flex;align-items:center;gap:7px;
+    margin:16px 0 8px;font-size:14px;letter-spacing:-.01em;
+  }
+  .body h3::before{
+    content:"";width:4px;height:15px;border-radius:2px;background:var(--accent);
+  }
+  .body h3 small{font-weight:500;color:var(--ink-soft);font-size:12px}
+
+  ul.ing{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+  ul.ing li{margin:0}
+  ul.ing label{
+    display:flex;gap:10px;align-items:flex-start;
+    padding:8px 6px;border-radius:10px;cursor:pointer;
+    font-size:14.5px;line-height:1.45;
+  }
+  ul.ing label:active{background:var(--bg)}
+  ul.ing input[type="checkbox"]{
+    flex:none;appearance:none;-webkit-appearance:none;
+    width:21px;height:21px;margin:0;border:1.5px solid var(--line);
+    border-radius:7px;background:var(--bg);position:relative;cursor:pointer;
+    transition:background .12s,border-color .12s;
+  }
+  ul.ing input[type="checkbox"]:checked{background:var(--accent);border-color:var(--accent)}
+  ul.ing input[type="checkbox"]:checked::after{
+    content:"";position:absolute;left:6px;top:2px;width:5px;height:10px;
+    border:2px solid #fff;border-top:0;border-left:0;transform:rotate(45deg);
+  }
+  @media (prefers-color-scheme: dark){
+    ul.ing input[type="checkbox"]:checked::after{border-color:#1c1512}
+  }
+  ul.ing input[type="checkbox"]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  ul.ing input[type="checkbox"]:checked + span{color:var(--ink-soft);text-decoration:line-through;text-decoration-thickness:1px}
+  .ing-hint{font-size:11.5px;color:var(--ink-soft);margin:6px 2px 0}
+  .ing-progress{font-size:11.5px;color:var(--ink-soft);font-weight:600;margin-left:auto}
+
+  ol.steps{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:9px}
+  ol.steps li{
+    position:relative;counter-increment:s;padding-left:32px;
+    font-size:14.5px;line-height:1.6;
+  }
+  ol.steps li::before{
+    content:counter(s);position:absolute;left:0;top:1px;
+    width:22px;height:22px;border-radius:50%;
+    background:var(--accent-soft);color:var(--accent-ink);
+    font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;
+  }
+  .sauce{
+    margin:9px 0 0;padding:10px 12px;border-radius:12px;
+    background:var(--bg);border:1px dashed var(--line);
+    font-size:13.5px;line-height:1.55;
+  }
+  .sauce b{color:var(--accent-ink)}
+  .sauce div + div{margin-top:4px}
+  .tip{
+    margin-top:14px;padding:11px 13px;border-radius:12px;
+    background:var(--green-soft);font-size:13.5px;line-height:1.6;
+  }
+  .tip b{color:var(--green)}
+  .from-chat{
+    display:inline-block;margin-top:8px;font-size:11px;font-weight:700;
+    color:var(--accent-ink);background:var(--accent-soft);
+    border-radius:6px;padding:2px 7px;
+  }
+  .actions{display:flex;justify-content:flex-end;margin-top:12px}
+  .reset{
+    font:inherit;font-size:12px;color:var(--ink-soft);
+    background:transparent;border:1px solid var(--line);border-radius:9px;
+    padding:5px 10px;cursor:pointer;
+  }
+  .reset:active{background:var(--bg)}
+
+  .empty{
+    text-align:center;padding:40px 16px;color:var(--ink-soft);font-size:14px;
+  }
+  .empty .big{font-size:30px;display:block;margin-bottom:8px}
+
+  footer{
+    margin-top:22px;padding:16px 4px 0;border-top:1px solid var(--line);
+    font-size:12px;line-height:1.7;color:var(--ink-soft);
+  }
+  footer .made{display:flex;justify-content:space-between;gap:10px;font-weight:600;color:var(--ink)}
+  footer p{margin:6px 0 0}
+  @media print{
+    header.top{position:static;-webkit-backdrop-filter:none;backdrop-filter:none}
+    .chips,.search-row,.clear,.actions{display:none}
+    .card{break-inside:avoid;box-shadow:none}
+  }
+
+  /* ---------- 비서실로 돌아가기 ---------- */
+  .back-link{
+    display:inline-flex; align-items:center; gap:5px;
+    margin:2px 0 9px; padding:6px 12px 6px 11px;
+    border-radius:999px;
+    background:var(--card); border:1px solid var(--line);
+    color:var(--ink-soft);
+    font-size:12.5px; font-weight:700; letter-spacing:-.01em;
+    text-decoration:none; box-shadow:var(--shadow);
+  }
+  .back-link:hover, .back-link:focus-visible{color:var(--accent-ink); border-color:var(--accent-line);}
+  .back-link:active{transform:translateY(1px);}
+</style>
+<style>
+  /* ---------- 비밀번호 잠금 화면 ---------- */
+  body.locked{overflow:hidden}
+  body.locked .app{visibility:hidden}
+  body.booted .lock{display:none}
+  .lock{
+    position:fixed; inset:0; z-index:9999;
+    display:grid; place-items:center;
+    padding:calc(18px + env(safe-area-inset-top)) 16px calc(18px + env(safe-area-inset-bottom));
+    background:
+      radial-gradient(900px 420px at 12% -8%, #fffbe0 0%, rgba(255,251,224,0) 60%),
+      radial-gradient(760px 380px at 100% 4%, #fef5c3 0%, rgba(254,245,195,0) 58%),
+      radial-gradient(620px 340px at 50% 108%, #fffdf2 0%, rgba(255,253,242,0) 62%),
+      #fffcf0;
+    overflow-y:auto;
+    -webkit-overflow-scrolling:touch;
+  }
+  .lock-card{
+    width:100%; max-width:372px;
+    background:linear-gradient(180deg,#fffef8,#fffdf0);
+    border:1px solid #f1e5c6;
+    border-radius:30px;
+    box-shadow:0 1px 0 rgba(255,255,255,.95) inset, 0 10px 24px -12px rgba(120,95,35,.2), 0 40px 70px -34px rgba(120,95,35,.35);
+    padding:26px 22px 20px;
+    text-align:center;
+  }
+  .lock-face{
+    width:78px; height:78px; margin:0 auto 10px;
+    display:grid; place-items:center;
+    border-radius:26px;
+    background:linear-gradient(150deg,#fdf3bf,#fffbe8);
+    border:1px solid #f2e4b6;
+    box-shadow:0 1px 0 #fff inset, 0 8px 18px -12px rgba(168,129,47,.6);
+  }
+  .lock-face svg{width:56px; height:56px; display:block}
+  .lock-eyebrow{margin:0; font-size:10.5px; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:#c9932f;}
+  .lock-title{margin:4px 0 2px; font-size:21px; font-weight:800; letter-spacing:-.03em; color:#3a3122; line-height:1.3;}
+  .lock-sub{margin:0 0 14px; font-size:13px; color:#6f6450;}
+  .lock-dots{display:flex; justify-content:center; align-items:center; gap:10px; height:18px; margin:2px 0 10px;}
+  .lock-dot{width:13px; height:13px; border-radius:50%; border:1.5px solid #e6d7ae; background:#fffdf4; transition:transform .12s ease, background .12s ease, border-color .12s ease;}
+  .lock-dot.on{background:#e0553f; border-color:#e0553f; transform:scale(1.12);}
+  .lock-msg{min-height:19px; margin:0 0 12px; font-size:12.5px; color:#a2957c; line-height:1.45;}
+  .lock-msg.err{color:#c4422e; font-weight:700;}
+  .lock-pad{display:grid; grid-template-columns:repeat(3,1fr); gap:9px; max-width:276px; margin:0 auto;}
+  .lock-key{
+    appearance:none; -webkit-appearance:none;
+    font:inherit; font-size:21px; font-weight:700; color:#3a3122;
+    height:56px; border-radius:19px; cursor:pointer; padding:0;
+    background:linear-gradient(180deg,#fffef9,#fef8e4);
+    border:1px solid #f0e4c4;
+    box-shadow:0 1px 0 #fff inset, 0 2px 0 #f3e8cb, 0 8px 14px -10px rgba(150,120,50,.5);
+    transition:transform .08s ease, background .12s ease;
+  }
+  .lock-key:active{transform:translateY(1px); background:#fdf3c6; box-shadow:0 1px 0 #fff inset;}
+  .lock-key:focus-visible{outline:3px solid rgba(224,85,63,.35); outline-offset:2px;}
+  .lock-key.fn{font-size:14px; font-weight:700; color:#8a7c5e; background:linear-gradient(180deg,#fffdf2,#fbf3dc);}
+  .lock-remember{display:inline-flex; align-items:center; gap:8px; margin:16px 0 4px; font-size:12.5px; color:#6f6450; cursor:pointer; -webkit-user-select:none; user-select:none;}
+  .lock-remember input{width:17px; height:17px; accent-color:#e0553f; margin:0;}
+  .lock-foot{margin:8px 0 0; font-size:11px; color:#b3a68c; line-height:1.5;}
+  .lock-foot b{color:#a2957c; font-weight:700;}
+  @keyframes lockShake{10%,90%{transform:translateX(-2px)} 20%,80%{transform:translateX(4px)} 30%,50%,70%{transform:translateX(-7px)} 40%,60%{transform:translateX(7px)}}
+  .lock-card.shake{animation:lockShake .45s both;}
+  .lock.opening{opacity:0; transform:scale(1.015); transition:opacity .26s ease, transform .26s ease; pointer-events:none;}
+  @media (max-height: 640px){
+    .lock-face{width:62px; height:62px; border-radius:21px; margin-bottom:6px;}
+    .lock-face svg{width:44px; height:44px;}
+    .lock-title{font-size:19px;}
+    .lock-key{height:48px; border-radius:16px; font-size:19px;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .lock-card.shake{animation:none;}
+    .lock.opening{transition:none;}
+    .lock-key{transition:none;}
+  }
+  .relock{appearance:none; -webkit-appearance:none; background:none; border:0; font:inherit; font-size:11.5px; color:#b3a68c; text-decoration:underline; text-underline-offset:3px; cursor:pointer; padding:6px 2px;}
+  .relock:hover{color:#8a7c5e;}
+</style>
+</head>
+<body class="locked">
+
+<!-- ================= 비밀번호 잠금 화면 ================= -->
+<div class="lock" id="lockScreen" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
+  <div class="lock-card" id="lockCard">
+    <div class="lock-face" aria-hidden="true">
+      <svg viewBox="0 0 48 48" focusable="false" aria-hidden="true">
+        <path d="M11.6 20 L10 9.6 L18.6 14.8 Z" fill="#fffef9" stroke="#e4d3ad" stroke-width="1.4" stroke-linejoin="round"/>
+        <path d="M36.4 20 L38 9.6 L29.4 14.8 Z" fill="#fffef9" stroke="#e4d3ad" stroke-width="1.4" stroke-linejoin="round"/>
+        <circle cx="11.4" cy="23.4" r="5" fill="#fffef9" stroke="#eee0c0" stroke-width="1"/>
+        <circle cx="36.6" cy="23.4" r="5" fill="#fffef9" stroke="#eee0c0" stroke-width="1"/>
+        <ellipse cx="24" cy="24.6" rx="14.2" ry="13.4" fill="#fffef9" stroke="#e9d9b6" stroke-width="1.2"/>
+        <ellipse cx="24" cy="29.6" rx="8.4" ry="6.8" fill="#fffdf4"/>
+        <ellipse cx="18.6" cy="21.8" rx="1.9" ry="2.3" fill="#3a3122"/>
+        <ellipse cx="29.4" cy="21.8" rx="1.9" ry="2.3" fill="#3a3122"/>
+        <circle cx="19.2" cy="21" r=".65" fill="#fff"/>
+        <circle cx="30" cy="21" r=".65" fill="#fff"/>
+        <ellipse cx="24" cy="27" rx="2.7" ry="2" fill="#463a29"/>
+        <path d="M24 28.8 q-2.6 3.2 -4.8 1" fill="none" stroke="#c8a978" stroke-width="1.4" stroke-linecap="round"/>
+        <path d="M24 28.8 q2.6 3.2 4.8 1" fill="none" stroke="#c8a978" stroke-width="1.4" stroke-linecap="round"/>
+        <path d="M22.5 30.8 q1.5 3.1 3 0 q-1.5 -1 -3 0 Z" fill="#f08a80"/>
+        <path d="M24 37.4 l2.3 2.4 -2.3 3.2 -2.3 -3.2 Z" fill="#33405f"/>
+      </svg>
+    </div>
+    <p class="lock-eyebrow">Private Office</p>
+    <h1 class="lock-title" id="lockTitle">아침메뉴 레시피북</h1>
+    <p class="lock-sub">비밀번호를 누르면 문이 열려요</p>
+    <div class="lock-dots" id="lockDots" aria-hidden="true"></div>
+    <p class="lock-msg" id="lockMsg" role="status" aria-live="polite">비밀번호 6자리를 눌러 주세요</p>
+    <div class="lock-pad" id="lockPad" aria-label="비밀번호 키패드">
+      <button type="button" class="lock-key" data-k="1">1</button>
+      <button type="button" class="lock-key" data-k="2">2</button>
+      <button type="button" class="lock-key" data-k="3">3</button>
+      <button type="button" class="lock-key" data-k="4">4</button>
+      <button type="button" class="lock-key" data-k="5">5</button>
+      <button type="button" class="lock-key" data-k="6">6</button>
+      <button type="button" class="lock-key" data-k="7">7</button>
+      <button type="button" class="lock-key" data-k="8">8</button>
+      <button type="button" class="lock-key" data-k="9">9</button>
+      <button type="button" class="lock-key fn" data-k="clear">전체 지움</button>
+      <button type="button" class="lock-key" data-k="0">0</button>
+      <button type="button" class="lock-key fn" data-k="del" aria-label="한 자리 지우기">⌫</button>
+    </div>
+    <label class="lock-remember">
+      <input type="checkbox" id="lockRemember">
+      <span>이 기기에서 기억하기</span>
+    </label>
+    <p class="lock-foot">비밀번호는 <b>SHA-256 해시</b>로만 담겨 있어요 · 잊으셨다면 감씨에게 말씀해 주세요</p>
+  </div>
+</div>
+
+<script>
+(function () {
+  // 이미 열어 둔 기기(또는 이번 세션)면 잠금 화면을 그리기 전에 바로 걷어 냅니다.
+  var CFG = window.GAMSSI_LOCK || {};
+  var ver = String(CFG.version || '');
+  if (!ver) { return; }
+  try {
+    var remembered = window.localStorage.getItem('gamssi.office.remember.v1') === ver;
+    var inSession = window.sessionStorage.getItem('gamssi.office.session.v1') === ver;
+    if (remembered || inSession) {
+      document.body.classList.remove('locked');
+      document.body.classList.add('booted');
+    }
+  } catch (e) { /* 저장소를 못 쓰면 그냥 잠금 화면을 보여 줍니다 */ }
+})();
+</script>
+<div class="app" id="app">
+
+<header class="top">
+  <div class="wrap">
+    <a class="back-link" href="index.html"><span aria-hidden="true">←</span> 비서실로 돌아가기</a>
+    <div class="head-row">
+      <div>
+        <p class="eyebrow">우리 집 아침을 위한</p>
+        <h1><span class="emoji">🍳</span> 아침메뉴 레시피북</h1>
+      </div>
+      <span class="count"><b id="visibleCount">11</b> / <span id="totalCount">11</span>개</span>
+    </div>
+
+    <div class="search-row">
+      <span class="search-ico" aria-hidden="true">🔍</span>
+      <input id="search" type="search" inputmode="search" autocomplete="off"
+             placeholder="메뉴나 재료로 찾기 (예: 숙주, 계란, 어묵)" aria-label="레시피 검색">
+      <button class="clear" id="clearSearch" type="button" aria-label="검색어 지우기">✕</button>
+    </div>
+
+    <nav class="chips" id="filters" aria-label="레시피 분류">
+      <button class="chip" type="button" data-filter="전체" aria-pressed="true">전체</button>
+      <button class="chip" type="button" data-filter="10분 초간단" aria-pressed="false">⚡ 10분 초간단</button>
+      <button class="chip" type="button" data-filter="저탄수·고단백" aria-pressed="false">🥩 저탄수·고단백</button>
+      <button class="chip" type="button" data-filter="아침 간편식" aria-pressed="false">🥐 아침 간편식</button>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <p class="notice">
+    <span class="ni" aria-hidden="true">💌</span>
+    <span>새 레시피나 아침 메뉴를 추가하고 싶을 때 <b>감씨</b>에게 말씀하시면 바로 추가해 드립니다.</span>
+  </p>
+
+  <section class="guide" aria-labelledby="guideTitle">
+    <h2 id="guideTitle">🍱 온 가족이 함께 고른 저탄수·고단백 4가지 조합</h2>
+    <ol>
+      <li><b>훈제오리 · 아보카도 샐러드 볼</b><span>포만감이 오래가요</span></li>
+      <li><b>밥 없는 계란지단 김밥</b><span>탄수는 줄고 고소해요</span></li>
+      <li><b>차돌박이 숙주볶음 / 크림 두부면 파스타</b><span>밥·밀가루 면 대신</span></li>
+      <li><b>꾸덕한 그릭요거트 + 견과류 + 삶은 달걀</b><span>아침이나 가벼운 한 끼로</span></li>
+    </ol>
+    <p class="guide-note">11월 17일 대화에서 제안한 조합 그대로예요. 카드를 눌러 재료와 만드는 법을 확인하세요.</p>
+  </section>
+
+  <main id="menuList">
+
+    <!-- 1. 모닝롤 세트 -->
+    <article class="card" data-id="morning-roll-set" data-tags="아침 간편식|10분 초간단">
+      <details>
+        <summary>
+          <div class="card-head">
+            <span class="ico" aria-hidden="true">🥐</span>
+            <div>
+              <h2>모닝롤 + 에그샐러드 + 맛김치</h2>
+              <p class="sub">12월 2일 새벽에 도착한 재료로 바로 차리는 5분 아침</p>
+            </div>
+          </div>
+          <div class="meta">
+            <span class="m">⏱ 5분</span>
+            <span class="m">👥 2인분</span>
+            <span class="pill easy">아침 간편식</span>
+            <span class="pill quick">10분 초간단</span>
+          </div>
+          <span class="chev" aria-hidden="true">›</span>
+        </summary>
+        <div class="body">
+          <span class="from-chat">12월 2일 로켓프레시 배송분 구성</span>
+          <h3>재료 <small>2인분 · 냉장 보관</small></h3>
+          <ul class="ing">
+            <li><label><input type="checkbox"><span>신라명과 플레인 모닝롤 10개입(260g) — 4~6개</span></label></li>
+            <li><label><input type="checkbox"><span>풍요한아침 뿌셔먹는 에그샐러드 플레인 150g — 1봉</span></label></li>
+            <li><label><input type="checkbox"><span>종가 아삭아삭 썰어담은 맛김치 — 접시에 조금</span></label></li>
+            <li><label><input type="checkbox"><span>우유(제주우유 동물복지 저지우유 등) — 2잔</span></label></li>
+            <li><label><input type="checkbox"><span>방울토마토나 사과 조금 (선택)</span></label></li>
+          </ul>
+          <h3>만드는 법</h3>
+          <ol class="steps">
+            <li>모닝롤은 전자레인지에 10~15초, 또는 에어프라이어 160도에서 2분 데워요.</li>
+            <li>모닝롤 옆을 반 갈라 에그샐러드를 듬뿍 채워요. 채우지 않고 옆에 두고 떠먹어도 좋아요.</li>
+            <li>김치를 접시에 조금 덜고, 토마토나 과일이 있으면 곁들여요.</li>
+            <li>우유 한 잔과 함께 내면 5분 만에 아침 완성.</li>
+          </ol>
+          <div class="tip"><b>팁</b> 모닝롤은 데우면 결이 살아나서 훨씬 부드러워요. 에그샐러드는 개봉 후 2~3일 안에 드시고, 급한 날은 모닝롤만 살짝 구워 김치·우유와 먹어도 든든해요.</div>
+          <div class="actions"><button class="reset" type="button" data-reset>재료 체크 초기화</button></div>
+        </div>
+      </details>
+    </article>
+
+    <!-- 2. 훈제오리 샐러드 -->
+    <article class="card" data-id="duck-salad" data-tags="저탄수·고단백|10분 초간단">
+      <details>
+        <summary>
+          <div class="card-head">
+            <span class="ico" aria-hidden="true">🥗</span>
+            <div>
+              <h2>훈제오리 · 아보카도 샐러드 볼</h2>
+              <p class="sub">포만감이 오래가는 저탄수·고단백 1순위</p>
+            </div>
+          </div>
+          <div class="meta">
+            <span class="m">⏱ 10분</span>
+            <span class="m">👥 2인분</span>
+            <span class="pill low">저탄수·고단백</span>
+            <span class="pill quick">10분 초간단</span>
+          </div>
+          <span class="chev" aria-hidden="true">›</span>
+        </summary>
+        <div class="body">
+          <h3>재료 <small>2인분</small></h3>
+          <ul class="ing">
+            <li><label><input type="checkbox"><span>다향 1등급 훈제 오리 슬라이스 300g (600g 팩의 절반)</span></label></li>
+            <li><label><input type="checkbox"><span>아보카도 1개</span></label></li>
+            <li><label><input type="checkbox"><span>데일리믹스 샐러드 1봉 (피그인더가든 등)</span></label></li>
+            <li><label><input type="checkbox"><span>달걀 2개 — 반숙</span></label></li>
+            <li><label><input type="checkbox"><span>방울토마토 약간</span></label></li>
+            <li><label><input type="checkbox"><span>올리브오일 1큰술</span></label></li>
+            <li><label><input type="checkbox"><span>저당 참깨흑임자드레싱 2~3큰술</span></label></li>
+            <li><label><input type="checkbox"><span>소금 · 후추</span></label></li>
+          </ul>
+          <h3>만드는 법</h3>
+          <ol class="steps">
+            <li>달걀은 끓는 물에 7분 삶아 반숙으로 준비해요. 미리 삶아두면 아침이 훨씬 빨라져요.</li>
+            <li>팬을 약불로 달군 뒤 훈제오리 슬라이스를 앞뒤로 살짝만 구워 기름과 향을 내요.</li>
+            <li>샐러드 채소는 씻어 물기를 빼고 그릇에 담고, 아보카도는 먹기 좋게 썰어요.</li>
+            <li>오리 · 아보카도 · 반숙란 · 토마토를 올리고 올리브오일과 드레싱, 소금·후추로 마무리해요.</li>
+          </ol>
+          <div class="tip"><b>팁</b> 훈제오리는 이미 익은 제품이라 데우는 정도로만 구워요. 지방을 챙기시려면 구운 기름을 살짝 곁들여도 좋아요. 아보카도가 없으면 삶은 달걀을 하나 더 넣으면 됩니다.</div>
+          <div class="actions"><button class="reset" type="button" data-reset>재료 체크 초기화</button></div>
+        </div>
+      </details>
+    </article>
+
+    <!-- 3. 계란지단 김밥 -->
+    <article class="card" data-id="egg-gimbap" data-tags="저탄수·고단백">
+      <details>
+        <summary>
+          <div class="card-head">
+            <span class="ico" aria-hidden="true">🍙</span>
+            <div>
+              <h2>밥 없는 계란지단 김밥</h2>
+              <p class="sub">밥 대신 지단을 깔아 탄수는 줄고 고소함은 그대로</p>
+            </div>
+          </div>
+          <div class="meta">
+            <span class="m">⏱ 15분</span>
+            <span class="m">👥 2인분 (김밥 2줄)</span>
+            <span class="pill low">저탄수·고단백</span>
+          </div>
+          <span class="chev" aria-hidden="true">›</span>
+        </summary>
+        <div class="body">
+          <h3>재료 <small>김밥 2줄</small></h3>
+          <ul class="ing">
+            <li><label><input type="checkbox"><span>달걀 4~5개</span></label></li>
+            <li><label><input type="checkbox"><span>김 2장</span></label></li>
+            <li><label><input type="checkbox"><span>오이 1/2개</span></label></li>
+            <li><label><input type="checkbox"><span>크래미 2~3개 또는 참치마요 1개</span></label></li>
+            <li><label><input type="checkbox"><span>슬라이스 치즈 2장</span></label></li>
+            <li><label><input type="checkbox"><span>당근 조금 (선택)</span></label></li>
+            <li><label><input type="checkbox"><span>소금 · 후추 · 참기름 약간</span></label></li>
+            <li><label><input type="checkbox"><span>포두부 2장 (지단 대신 쓸 경우)</span></label></li>
+          </ul>
+          <h3>만드는 법</h3>
+          <ol class="steps">
+            <li>달걀을 풀어 소금 한 꼬집 넣고, 약한 불에서 얇게 부쳐 지단을 만들어 채 썰어요.</li>
+            <li>오이는 채 썰어 소금에 살짝 절였다가 물기를 꼭 짜고, 크래미는 결대로 찢어요.</li>
+            <li>김 위에 지단을 밥처럼 깔고 오이 · 크래미 · 치즈 · 당근을 가지런히 올려요.</li>
+            <li>물기가 없도록 단단히 말아 참기름을 얇게 바르고, 칼에 기름을 묻혀 썰어요.</li>
+          </ol>
+          <div class="tip"><b>팁</b> 지단을 최대한 얇고 넓게 부쳐야 잘 말려요. 속 재료 물기를 빼는 게 핵심이고, 김발이 없으면 랩으로 말아도 됩니다. 포두부를 쓰면 지단 없이 포두부를 깔고 그대로 말아요.</div>
+          <div class="actions"><button class="reset" type="button" data-reset>재료 체크 초기화</button></div>
+        </div>
+      </details>
+    </article>
+
+    <!-- 4. 차돌박이 숙주볶음 (verbatim) -->
+    <article class="card" data-id="chadol-bean-sprout" data-tags="저탄수·고단백|10분 초간단">
+      <details>
+        <summary>
+          <div class="card-head">
+            <span class="ico" aria-hidden="true">🥩</span>
+            <div>
+              <h2>차돌박이 숙주볶음</h2>
+              <p class="sub">센 불에 10분, 밥 없이도 든든한 한 접시</p>
+            </div>
+          </div>
+          <div class="meta">
+            <span class="m">⏱ 10분</span>
+            <span class="m">👥 2인분</span>
+            <span class="pill low">저탄수·고단백</span>
+            <span class="pill quick">10분 초간단</span>
+          </div>
+          <span class="chev" aria-hidden="true">›</span>
+        </summary>
+        <div class="body">
+          <span class="from-chat">11월 17일 대화에서 알려드린 레시피 그대로</span>
+          <h3>재료 <small>2인분</small></h3>
+          <ul class="ing">
+            <li><label><input type="checkbox"><span>차돌박이 250~300g</span></label></li>
+            <li><label><input type="checkbox"><span>숙주 한 봉지 (250~300g)</span></label></li>
+            <li><label><input type="checkbox"><span>다진 마늘 1스푼</span></label></li>
+            <li><label><input type="checkbox"><span>쪽파나 대파 조금</span></label></li>
+            <li><label><input type="checkbox"><span>소금 · 후추</span></label></li>
+            <li><label><input type="checkbox"><span>진간장 1.5스푼 + 굴소스 1스푼</span></label></li>
+            <li><label><input type="checkbox"><span>알룰로스 반 스푼 (다이어트 중일 때, 없어도 OK)</span></label></li>
+            <li><label><input type="checkbox"><span>참기름 약간</span></label></li>
+          </ul>
+          <div class="sauce">
+            <div><b>양념 ① 깔끔한 맛</b> — 진간장 1.5스푼 + 굴소스 1스푼 (다이어트 중이면 알룰로스 반 스푼 정도, 없어도 괜찮아요)</div>
+            <div><b>양념 ② 더 담백한 맛</b> — 쯔유나 참치액 1.5스푼 + 소금·후추만</div>
+          </div>
+          <h3>만드는 법</h3>
+          <ol class="steps">
+            <li>예열한 팬에 기름 없이 차돌박이부터 넣고 센 불로 구워요. 기름이 넉넉히 나오면 키친타월로 과한 기름만 살짝 닦아내도 되고, 지방 챙기시려면 그대로 쓰셔도 돼요.</li>
+            <li>고기가 어느 정도 익으면 다진 마늘(대파도 같이) 넣고 볶아 향을 내요.</li>
+            <li>씻어서 물기 뺀 숙주를 수북하게 올리고 양념장 둘러서 센 불에 1~2분만 빠르게 뒤적여요.</li>
+            <li>숙주 숨이 살짝만 죽으면 불 끄고 후추 톡톡, 참기름 살짝 두르면 끝이에요!</li>
+          </ol>
+          <div class="tip"><b>팁</b> 숙주는 너무 오래 볶으면 물이 많이 생겨서 센 불에 짧게 볶는 게 포인트예요.</div>
+          <div class="actions"><button class="reset" type="button" data-reset>재료 체크 초기화</button></div>
+        </div>
+      </details>
+    </article>
+
+    <!-- 5. 크림 두부면 파스타 -->
+    <article class="card" data-id="tofu-cream-pasta" data-tags="저탄수·고단백">
+      <details>
+        <summary>
+          <div class="card-head">
+            <span class="ico" aria-hidden="true">🍝</span>
+            <div>
+              <h2>크림 두부면 파스타</h2>
+              <p class="sub">밀가루 면 대신 두부면, 크림·치즈로 든든하게</p>
+            </div>
+          </div>
+          <div class="meta">
+            <span class="m">⏱ 15분</span>
+            <span class="m">👥 2인분</span>
+            <span class="pill low">저탄수·고단백</span>
+          </div>
+          <span class="chev" aria-hidden="true">›</span>
+        </summary>
+        <div class="body">
+          <h3>재료 <small>2인분</small></h3>
+          <ul class="ing">
+            <li><label><input type="checkbox"><span>두부면 2인분 (200g×2)</span></label></li>
+            <li><label><input type="checkbox"><span>베이컨 4줄 또는 차돌박이 150g</span></label></li>
+            <li><label><input type="checkbox"><span>양파 1/2개 · 마늘 4쪽</span></label></li>
+            <li><label><input type="checkbox"><span>생크림 200ml (없으면 우유 150ml + 생크림 50ml)</span></label></li>
+            <li><label><input type="checkbox"><span>버터 1큰술 · 올리브오일 1큰술</span></label></li>
+            <li><label><input type="checkbox"><span>파마산 치즈 2큰술</span></label></li>
+            <li><label><input type="checkbox"><span>소금 · 후추</span></label></li>
+          </ul>
+          <h3>만드는 법</h3>
+          <ol class="steps">
+            <li>두부면은 끓는 물에 2분만 데쳐 체에 밭쳐 물기를 빼요. 오래 삶으면 풀어져요.</li>
+            <li>팬에 올리브오일과 버터를 두르고 다진 마늘·양파를 볶다가, 베이컨(또는 차돌박이)을 넣고 노릇하게 익혀요.</li>
+            <li>생크림을 붓고 약불에서 살짝 졸인 뒤 파마산 치즈·소금·후추로 간을 해요.</li>
+            <li>두부면을 넣고 1분만 버무린 뒤 불을 끄고 후추를 톡톡 뿌려요.</li>
+          </ol>
+          <div class="tip"><b>팁</b> 두부면은 마지막에 넣어 짧게 버무리는 게 포인트예요. 크림이 부담스러우면 우유와 치즈만으로도 충분히 고소해요.</div>
+          <div class="actions"><button class="reset" type="button" data-reset>재료 체크 초기화</button></div>
+        </div>
+      </details>
+    </article>
+
+    <!-- 6. 그릭요거트 -->
+    <article class="card" data-id="greek-yogurt" data-tags="저탄수·고단백|10분 초간단|아침 간편식">
+      <details>
+        <summary>
+          <div class="card-head">
+            <span class="ico" aria-hidden="true">🥣</span>
+            <div>
+              <h2>꾸덕한 그릭요거트 + 견과류 + 삶은 달걀</h2>
+              <p class="sub">불 안 쓰고 5분, 가볍지만 든든한 아침</p>
+            </div>
+          </div>
+          <div class="meta">
+            <span class="m">⏱ 5분</span>
+            <span class="m">👥 2인분</span>
+            <span class="pill low">저탄수·고단백</span>
+            <span class="pill quick">10분 초간단</span>
+          </div>
+          <span class="chev" aria-hidden="true">›</span>
+        </summary>
+        <div class="body">
+          <h3>재료 <small>2인분</small></h3>
+          <ul class="ing">
+            <li><label><input type="checkbox"><span>무가당 그릭요거트 400g (요플레 Only2 무가당 플레인 등)</span></label></li>
+            <li><label><input type="checkbox"><span>호두 · 아몬드 한 줌</span></label></li>
+            <li><label><input type="checkbox"><span>블루베리 또는 샤인머스캣·바나나 조금</span></label></li>
+            <li><label><input type="checkbox"><span>삶은 달걀 2개</span></label></li>
+            <li><label><input type="checkbox"><span>꿀 또는 알룰로스 약간 (선택)</span></label></li>
+            <li><label><input type="checkbox"><span>우유 1잔 (선택)</span></label></li>
+          </ul>
+          <h3>만드는 법</h3>
+          <ol class="steps">
+            <li>그릭요거트를 그릇에 담아요. 물기가 많으면 체에 한 번 걸러 주면 더 꾸덕해져요.</li>
+            <li>견과류와 과일을 올려요. 과일은 당이 적은 블루베리·키위·샤인머스캣이 잘 어울려요.</li>
+            <li>삶은 달걀을 곁들이고, 단맛이 아쉬우면 꿀이나 알룰로스를 살짝 둘러요.</li>
+            <li>우유 한 잔과 함께 내면 완성. 바쁜 날은 요거트와 달걀만으로도 충분해요.</li>
+          </ol>
+          <div class="tip"><b>팁</b> 11월 18일 대화에서 나온 조합에 과일·우유를 더한 버전이에요. 요거트는 무가당으로 고르고, 과일은 하루 한 줌 정도가 좋아요.</div>
+          <div class="actions"><button class="reset" type="button" data-reset>재료 체크 초기화</button></div>
+        </div>
+      </details>
+    </article>
+
+    <!-- 7. 해쉬브라운 -->
+    <article class="card" data-id="hashbrown" data-tags="아침 간편식|10분 초간단">
+      <details>
+        <summary>
+          <div class="card-head">
+            <span class="ico" aria-hidden="true">🍳</span>
+            <div>
+              <h2>바삭한 해쉬브라운 브런치</h2>
+              <p class="sub">따끈하고 든든한 쪽으로 먹고 싶은 날</p>
+            </div>
+          </div>
+          <div class="meta">
+            <span class="m">⏱ 10분</span>
+            <span class="m">👥 2인분</span>
+            <span class="pill easy">아침 간편식</span>
+            <span class="pill quick">10분 초간단</span>
+          </div>
+          <span class="chev" aria-hidden="true">›</span>
+        </summary>
+        <div class="body">
+          <h3>재료 <small>2인분</small></h3>
+          <ul class="ing">
+            <li><label><input type="checkbox"><span>스노우밸리 해쉬브라운 패티 4장</span></label></li>
+            <li><label><input type="checkbox"><span>달걀 2~3개</span></label></li>
+            <li><label><input type="checkbox"><span>우유 2큰술</span></label></li>
+            <li><label><input type="checkbox"><span>슬라이스 치즈 2장 (선택)</span></label></li>
+            <li><label><input type="checkbox"><span>버터 또는 식용유 조금</span></label></li>
+            <li><label><input type="checkbox"><span>소금 · 후추 · 케첩이나 토마토소스</span></label></li>
+          </ul>
+          <h3>만드는 법</h3>
+          <ol class="steps">
+            <li>해쉬브라운은 에어프라이어 190도에서 8~10분, 또는 팬에 기름을 살짝 두르고 앞뒤로 노릇하게 구워요.</li>
+            <li>볼에 달걀·우유·소금 한 꼬집을 풀어 약불에서 스크램블을 만들어요.</li>
+            <li>해쉬브라운 위에 치즈와 스크램블을 올리고 후추를 뿌려요.</li>
+            <li>케첩이나 토마토소스를 곁들여 내면 완성.</li>
+          </ol>
+          <div class="tip"><b>팁</b> 해쉬브라운은 겹쳐 담지 말고 한 층으로 구워야 바삭해요. 달걀은 약불에서 젓가락으로 천천히 저어야 부드러워집니다.</div>
+          <div class="actions"><button class="reset" type="button" data-reset>재료 체크 초기화</button></div>
+        </div>
+      </details>
+    </article>
+
+    <!-- 8. 통밀빵 샌드위치 -->
+    <article class="card" data-id="wholewheat-sandwich" data-tags="아침 간편식|10분 초간단">
+      <details>
+        <summary>
+          <div class="card-head">
+            <span class="ico" aria-hidden="true">🥪</span>
+            <div>
+              <h2>통밀빵 훈제오리 샌드위치</h2>
+              <p class="sub">전날 밤 싸 두면 아침엔 꺼내기만 하면 되는 메뉴</p>
+            </div>
+          </div>
+          <div class="meta">
+            <span class="m">⏱ 10분</span>
+            <span class="m">👥 2인분</span>
+            <span class="pill easy">아침 간편식</span>
+            <span class="pill quick">10분 초간단</span>
+          </div>
+          <span class="chev" aria-hidden="true">›</span>
+        </summary>
+        <div class="body">
+          <h3>재료 <small>2인분</small></h3>
+          <ul class="ing">
+            <li><label><input type="checkbox"><span>통밀빵 4장 (브로드카세 발효종 통밀빵 등)</span></label></li>
+            <li><label><input type="checkbox"><span>다향 훈제 오리 슬라이스 150g</span></label></li>
+            <li><label><input type="checkbox"><span>달걀 2개</span></label></li>
+            <li><label><input type="checkbox"><span>양상추 · 토마토</span></label></li>
+            <li><label><input type="checkbox"><span>슬라이스 치즈 2장</span></label></li>
+            <li><label><input type="checkbox"><span>머스터드 · 마요네즈</span></label></li>
+          </ul>
+          <h3>만드는 법</h3>
+          <ol class="steps">
+            <li>통밀빵은 팬이나 토스터에 살짝 구워 겉을 바삭하게 해요.</li>
+            <li>훈제오리는 팬에 살짝 데우고, 달걀은 취향대로 프라이를 해요.</li>
+            <li>빵에 머스터드·마요를 바르고 양상추, 토마토, 오리, 치즈, 달걀 순서로 올려요.</li>
+            <li>랩으로 단단히 싸서 반으로 자르면 단면도 예쁘고 먹기도 편해요.</li>
+          </ol>
+          <div class="tip"><b>팁</b> 물기 많은 토마토는 키친타월로 닦아 올려야 빵이 젖지 않아요. 전날 밤에 싸 두고 냉장 보관하면 아침에 꺼내기만 하면 됩니다.</div>
+          <div class="actions"><button class="reset" type="button" data-reset>재료 체크 초기화</button></div>
+        </div>
+      </details>
+    </article>
+
+    <!-- 9. 어묵탕 -->
+    <article class="card" data-id="eomuk-tang" data-tags="아침 간편식|10분 초간단">
+      <details>
+        <summary>
+          <div class="card-head">
+            <span class="ico" aria-hidden="true">🍢</span>
+            <div>
+              <h2>따끈한 어묵탕</h2>
+              <p class="sub">냄비 하나로 10분, 쌀쌀한 아침에 좋은 국물</p>
+            </div>
+          </div>
+          <div class="meta">
+            <span class="m">⏱ 10분</span>
+            <span class="m">👥 2인분</span>
+            <span class="pill easy">아침 간편식</span>
+            <span class="pill quick">10분 초간단</span>
+          </div>
+          <span class="chev" aria-hidden="true">›</span>
+        </summary>
+        <div class="body">
+          <h3>재료 <small>2인분</small></h3>
+          <ul class="ing">
+            <li><label><input type="checkbox"><span>어묵 300g (꼬치어묵·모듬어묵 · 삼진어묵 딱 한끼 어묵탕, 고래사어묵 등)</span></label></li>
+            <li><label><input type="checkbox"><span>무 100g</span></label></li>
+            <li><label><input type="checkbox"><span>대파 1대</span></label></li>
+            <li><label><input type="checkbox"><span>다시마 5×5cm 1장 또는 어묵탕 스프 1봉</span></label></li>
+            <li><label><input type="checkbox"><span>국간장 1큰술</span></label></li>
+            <li><label><input type="checkbox"><span>물 800ml · 소금 · 후추</span></label></li>
+          </ul>
+          <h3>만드는 법</h3>
+          <ol class="steps">
+            <li>냄비에 물과 다시마를 넣고 끓기 시작하면 다시마는 건져요. 어묵탕 스프가 있으면 스프로 간을 해요.</li>
+            <li>무를 얇게 썰어 넣고 5분 끓여 국물 맛을 내요.</li>
+            <li>어묵을 넣고 2~3분 더 끓인 뒤 국간장과 소금으로 간을 맞춰요.</li>
+            <li>대파를 송송 썰어 넣고 후추를 톡톡 뿌려 마무리해요.</li>
+          </ol>
+          <div class="tip"><b>팁</b> 어묵은 끓는 물에 30초 데쳐 기름기를 빼면 국물이 깔끔해요. 11월 17일 대화에서 봤던 삼진어묵·고래사어묵 제품 모두 같은 방법으로 끓이면 되고, 남은 국물에 우동 사리를 넣으면 다음 끼니가 돼요.</div>
+          <div class="actions"><button class="reset" type="button" data-reset>재료 체크 초기화</button></div>
+        </div>
+      </details>
+    </article>
+
+    <!-- 10. 어묵 우동 -->
+    <article class="card" data-id="eomuk-udon" data-tags="아침 간편식|10분 초간단">
+      <details>
+        <summary>
+          <div class="card-head">
+            <span class="ico" aria-hidden="true">🍜</span>
+            <div>
+              <h2>어묵 우동 한 그릇</h2>
+              <p class="sub">국물에 면까지, 한 그릇으로 끝내는 아침</p>
+            </div>
+          </div>
+          <div class="meta">
+            <span class="m">⏱ 10분</span>
+            <span class="m">👥 2인분</span>
+            <span class="pill easy">아침 간편식</span>
+            <span class="pill quick">10분 초간단</span>
+          </div>
+          <span class="chev" aria-hidden="true">›</span>
+        </summary>
+        <div class="body">
+          <h3>재료 <small>2인분</small></h3>
+          <ul class="ing">
+            <li><label><input type="checkbox"><span>생우동 2인분 (풀무원 사누끼 생우동 등)</span></label></li>
+            <li><label><input type="checkbox"><span>갈치어묵 200g 또는 국탕용 어묵</span></label></li>
+            <li><label><input type="checkbox"><span>우동 스프 또는 다시마·가쓰오 국물</span></label></li>
+            <li><label><input type="checkbox"><span>대파 1대</span></label></li>
+            <li><label><input type="checkbox"><span>달걀 2개 (선택)</span></label></li>
+            <li><label><input type="checkbox"><span>국간장 · 후추</span></label></li>
+          </ul>
+          <h3>만드는 법</h3>
+          <ol class="steps">
+            <li>냄비에 물 900ml와 다시마를 넣고 끓인 뒤 다시마를 건지고, 우동 스프나 가쓰오로 간을 해요.</li>
+            <li>어묵을 넣고 2분 끓인 다음 우동 면을 넣고 2~3분 더 끓여요.</li>
+            <li>달걀을 풀어 넣거나 그대로 하나 넣고 뚜껑을 덮어 반숙으로 익혀요.</li>
+            <li>대파를 넣고 후추를 뿌려 마무리해요.</li>
+          </ol>
+          <div class="tip"><b>팁</b> 11월 17일 대화에서 추천했던 생우동과 갈치어묵 조합이에요. 냉동 우동은 면을 따로 데쳐 넣으면 국물이 맑고, 어묵 국물에 밥을 말아도 맛있어요.</div>
+          <div class="actions"><button class="reset" type="button" data-reset>재료 체크 초기화</button></div>
+        </div>
+      </details>
+    </article>
+
+    <!-- 11. 떡·과일·두유 -->
+    <article class="card" data-id="tteok-fruit-soy" data-tags="아침 간편식|10분 초간단">
+      <details>
+        <summary>
+          <div class="card-head">
+            <span class="ico" aria-hidden="true">🍡</span>
+            <div>
+              <h2>떡 · 과일 · 두유 조합</h2>
+              <p class="sub">불도 필요 없이 5분, 바쁜 아침용</p>
+            </div>
+          </div>
+          <div class="meta">
+            <span class="m">⏱ 5분</span>
+            <span class="m">👥 2인분</span>
+            <span class="pill easy">아침 간편식</span>
+            <span class="pill quick">10분 초간단</span>
+          </div>
+          <span class="chev" aria-hidden="true">›</span>
+        </summary>
+        <div class="body">
+          <h3>재료 <small>2인분</small></h3>
+          <ul class="ing">
+            <li><label><input type="checkbox"><span>꿀편 또는 잔기지떡 6~8개 (리타방앗간 꿀편, 야심잔기지떡 등)</span></label></li>
+            <li><label><input type="checkbox"><span>바나나 2개 또는 샤인머스캣 조금</span></label></li>
+            <li><label><input type="checkbox"><span>두유 2팩 (맛있는 두유 GT 등)</span></label></li>
+            <li><label><input type="checkbox"><span>견과류 약간 (선택)</span></label></li>
+          </ul>
+          <h3>만드는 법</h3>
+          <ol class="steps">
+            <li>떡은 전자레인지에 40~60초, 또는 찜기에 3분 데워요.</li>
+            <li>바나나는 껍질을 벗겨 먹기 좋게 썰어요.</li>
+            <li>두유는 데워도 되고 그대로 따라도 좋아요.</li>
+            <li>떡과 과일을 접시에 담고 견과류를 뿌리면 완성.</li>
+          </ol>
+          <div class="tip"><b>팁</b> 떡은 냉동 보관하고 먹을 만큼만 데우면 갓 만든 맛이 나요. 두유 대신 우유나 무가당 요거트를 곁들여도 좋아요.</div>
+          <div class="actions"><button class="reset" type="button" data-reset>재료 체크 초기화</button></div>
+        </div>
+      </details>
+    </article>
+
+  </main>
+
+  <div class="empty" id="empty" hidden>
+    <span class="big" aria-hidden="true">🍽️</span>
+    찾는 메뉴가 없어요.<br>다른 재료로 검색해 보시거나, 감씨에게 새 메뉴를 부탁해 보세요.
+  </div>
+
+  <footer>
+    <div class="made"><span>아침메뉴 레시피북</span><span>2026.12.02 · 감씨</span></div>
+    <p>11월 17·18일 대화에서 함께 골랐던 메뉴와 오늘 도착한 장보기 재료로 정리했어요. 제품과 가격은 그때 기준이라 지금은 달라질 수 있으니, 장보기는 감씨에게 말씀하시면 최신 가격으로 확인해 드립니다.</p>
+    <p>재료 체크는 이 기기에 저장돼서, 앱을 닫았다 열어도 그대로 남아 있어요.</p>
+    <button type="button" class="relock" id="relockBtn">이 기기 잠그기</button>
+  </footer>
+</div>
+</div><!-- /.app -->
+
+<script>
+(function () {
+  "use strict";
+
+  var list = document.getElementById("menuList");
+  var cards = Array.prototype.slice.call(list.querySelectorAll(".card"));
+  var chips = Array.prototype.slice.call(document.querySelectorAll(".chip"));
+  var search = document.getElementById("search");
+  var clearBtn = document.getElementById("clearSearch");
+  var countEl = document.getElementById("visibleCount");
+  var totalEl = document.getElementById("totalCount");
+  var emptyEl = document.getElementById("empty");
+  var currentFilter = "전체";
+  var STORE_KEY = "am-recipebook-checks-v1";
+  var saved = {};
+
+  totalEl.textContent = String(cards.length);
+
+  // 검색용 텍스트 미리 만들어 두기 (제목 + 재료 + 만드는 법)
+  cards.forEach(function (card) {
+    card.dataset.search = card.textContent.replace(/\s+/g, " ").toLowerCase();
+  });
+
+  function applyFilters() {
+    var q = (search.value || "").trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function (card) {
+      var tags = (card.dataset.tags || "").split("|");
+      var tagOk = currentFilter === "전체" || tags.indexOf(currentFilter) !== -1;
+      var qOk = !q || (card.dataset.search || "").indexOf(q) !== -1;
+      var show = tagOk && qOk;
+      card.hidden = !show;
+      if (show) { shown++; }
+    });
+    countEl.textContent = String(shown);
+    emptyEl.hidden = shown !== 0;
+    clearBtn.classList.toggle("show", q.length > 0);
+    if (shown === 0) {
+      cards.forEach(function (c) { c.hidden = true; });
+    }
+  }
+
+  chips.forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      currentFilter = chip.dataset.filter;
+      chips.forEach(function (c) {
+        c.setAttribute("aria-pressed", c === chip ? "true" : "false");
+      });
+      applyFilters();
+    });
+  });
+
+  search.addEventListener("input", applyFilters);
+  clearBtn.addEventListener("click", function () {
+    search.value = "";
+    applyFilters();
+    search.focus();
+  });
+
+  // 재료 체크 상태 저장
+  try {
+    saved = JSON.parse(window.localStorage.getItem(STORE_KEY) || "{}") || {};
+  } catch (e) {
+    saved = {};
+  }
+
+  function persist() {
+    try {
+      window.localStorage.setItem(STORE_KEY, JSON.stringify(saved));
+    } catch (e) { /* 저장이 안 되는 환경이면 그냥 넘어감 */ }
+  }
+
+  cards.forEach(function (card) {
+    var id = card.dataset.id || "";
+    var boxes = Array.prototype.slice.call(card.querySelectorAll('input[type="checkbox"]'));
+    var progress = null;
+
+    var head = card.querySelector(".body h3");
+    if (head && boxes.length) {
+      progress = document.createElement("span");
+      progress.className = "ing-progress";
+      head.appendChild(progress);
+    }
+
+    function updateProgress() {
+      if (!progress) { return; }
+      var done = boxes.filter(function (b) { return b.checked; }).length;
+      progress.textContent = done + "/" + boxes.length + " 체크";
+    }
+
+    boxes.forEach(function (box, i) {
+      var key = id + ":" + i;
+      if (saved[key]) { box.checked = true; }
+      box.addEventListener("change", function () {
+        saved[key] = box.checked;
+        persist();
+        updateProgress();
+      });
+    });
+
+    var reset = card.querySelector("[data-reset]");
+    if (reset) {
+      reset.addEventListener("click", function () {
+        boxes.forEach(function (box, i) {
+          box.checked = false;
+          delete saved[id + ":" + i];
+        });
+        persist();
+        updateProgress();
+      });
+    }
+
+    updateProgress();
+  });
+
+  applyFilters();
+})();
+</script>
+<script>
+(function () {
+  'use strict';
+
+  var CFG = window.GAMSSI_LOCK || {};
+  var PIN_LEN = Number(CFG.length) || 6;
+  var SESSION_KEY = 'gamssi.office.session.v1';
+  var REMEMBER_KEY = 'gamssi.office.remember.v1';
+
+  var lockEl = document.getElementById('lockScreen');
+  var cardEl = document.getElementById('lockCard');
+  var dotsEl = document.getElementById('lockDots');
+  var msgEl = document.getElementById('lockMsg');
+  var padEl = document.getElementById('lockPad');
+  var remEl = document.getElementById('lockRemember');
+
+  var buf = '';
+  var busy = false;
+
+  /* ---------- 작은 도우미 ---------- */
+  function save(kind, value) {
+    try {
+      (kind === 'session' ? window.sessionStorage : window.localStorage).setItem(kind === 'session' ? SESSION_KEY : REMEMBER_KEY, value);
+    } catch (e) { /* 저장소를 못 쓰면 이번 화면에서만 열립니다 */ }
+  }
+
+  function clearSaved() {
+    try {
+      window.localStorage.removeItem(REMEMBER_KEY);
+      window.sessionStorage.removeItem(SESSION_KEY);
+    } catch (e) { /* noop */ }
+  }
+
+  function hint() {
+    msgEl.classList.remove('err');
+    msgEl.textContent = '비밀번호 ' + PIN_LEN + '자리를 눌러 주세요';
+  }
+
+  function paint() {
+    dotsEl.textContent = '';
+    for (var i = 0; i < PIN_LEN; i++) {
+      var d = document.createElement('span');
+      d.className = 'lock-dot' + (i < buf.length ? ' on' : '');
+      dotsEl.appendChild(d);
+    }
+  }
+
+  function shake() {
+    if (!cardEl) { return; }
+    cardEl.classList.remove('shake');
+    void cardEl.offsetWidth;
+    cardEl.classList.add('shake');
+  }
+
+  function fail(text) {
+    msgEl.textContent = text || '비밀번호가 달라요. 다시 눌러 주세요.';
+    msgEl.classList.add('err');
+    buf = '';
+    paint();
+    shake();
+    if (navigator.vibrate) { try { navigator.vibrate(60); } catch (e) {} }
+  }
+
+  /* ---------- SHA-256 ---------- */
+  function toHex(buffer) {
+    var bytes = new Uint8Array(buffer);
+    var out = '';
+    for (var i = 0; i < bytes.length; i++) {
+      out += ('0' + bytes[i].toString(16)).slice(-2);
+    }
+    return out;
+  }
+
+  function sha256Hex(text) {
+    var data = new TextEncoder().encode(text);
+    return window.crypto.subtle.digest('SHA-256', data).then(toHex);
+  }
+
+  /* ---------- 열기 ---------- */
+  function open() {
+    try {
+      window.sessionStorage.setItem(SESSION_KEY, String(CFG.version || ''));
+      if (remEl && remEl.checked) {
+        window.localStorage.setItem(REMEMBER_KEY, String(CFG.version || ''));
+      } else {
+        window.localStorage.removeItem(REMEMBER_KEY);
+      }
+    } catch (e) { /* noop */ }
+
+    document.body.classList.remove('locked');
+    if (lockEl) {
+      lockEl.classList.add('opening');
+      window.setTimeout(function () {
+        lockEl.style.display = 'none';
+      }, 300);
+    }
+  }
+
+  function check() {
+    if (!window.crypto || !window.crypto.subtle) {
+      fail('이 브라우저에서는 https 주소로 열어 주세요.');
+      return Promise.resolve();
+    }
+    var entered = buf;
+    return sha256Hex(entered).then(function (hex) {
+      if (hex === String(CFG.hash || '').toLowerCase()) {
+        open();
+        return;
+      }
+      fail();
+    }).catch(function () {
+      fail('확인하지 못했어요. 잠시 뒤 다시 눌러 주세요.');
+    });
+  }
+
+  /* ---------- 입력 ---------- */
+  function push(digit) {
+    if (busy || document.body.classList.contains('booted')) { return; }
+    if (msgEl.classList.contains('err')) { hint(); }
+    if (buf.length >= PIN_LEN) { return; }
+    buf += digit;
+    paint();
+    if (buf.length === PIN_LEN) {
+      busy = true;
+      check().then(function () { busy = false; });
+    }
+  }
+
+  function backspace() {
+    if (busy) { return; }
+    if (msgEl.classList.contains('err')) { hint(); }
+    buf = buf.slice(0, -1);
+    paint();
+  }
+
+  function clearAll() {
+    if (busy) { return; }
+    hint();
+    buf = '';
+    paint();
+  }
+
+  if (lockEl) {
+    hint();
+    paint();
+
+    if (padEl) {
+      padEl.addEventListener('click', function (e) {
+        var btn = e.target.closest ? e.target.closest('button[data-k]') : null;
+        if (!btn) { return; }
+        var k = btn.getAttribute('data-k');
+        if (k === 'del') { backspace(); }
+        else if (k === 'clear') { clearAll(); }
+        else if (/^[0-9]$/.test(k)) { push(k); }
+      });
+    }
+
+    document.addEventListener('keydown', function (e) {
+      if (document.body.classList.contains('booted')) { return; }
+      if (e.key >= '0' && e.key <= '9') { push(e.key); e.preventDefault(); }
+      else if (e.key === 'Backspace') { backspace(); e.preventDefault(); }
+      else if (e.key === 'Escape') { clearAll(); }
+      else if (e.key === 'Enter' && buf.length === PIN_LEN && !busy) {
+        busy = true;
+        check().then(function () { busy = false; });
+      }
+    });
+  }
+
+  /* ---------- 이 기기 잠그기 ---------- */
+  var relock = document.getElementById('relockBtn');
+  if (relock) {
+    relock.addEventListener('click', function () {
+      clearSaved();
+      window.location.reload();
+    });
+  }
+})();
+</script>
+</body>
+</html>

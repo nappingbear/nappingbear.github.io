@@ -21,9 +21,9 @@
    지금은 임시 비밀번호로 잠겨 있어요.
    ================================================================= */
 window.GAMSSI_LOCK = {
-  hash: "0ece2784eec73d4d46899f5f57dabb898323c67746e51f7ba10b171a7dd1c7ef",
-  version: "v1",
-  length: 6
+  hash: "e39eef82f61b21e2e7f762fcc4307358f165757f2e77ec855d6992f7e0191932",
+  version: "v2",
+  length: 4
 };
 </script>
 
@@ -424,7 +424,7 @@ window.GAMSSI_LOCK = {
     <h1 class="lock-title" id="lockTitle">아침메뉴 레시피북</h1>
     <p class="lock-sub">비밀번호를 누르면 문이 열려요</p>
     <div class="lock-dots" id="lockDots" aria-hidden="true"></div>
-    <p class="lock-msg" id="lockMsg" role="status" aria-live="polite">비밀번호 6자리를 눌러 주세요</p>
+    <p class="lock-msg" id="lockMsg" role="status" aria-live="polite">비밀번호 4자리를 눌러 주세요</p>
     <div class="lock-pad" id="lockPad" aria-label="비밀번호 키패드">
       <button type="button" class="lock-key" data-k="1">1</button>
       <button type="button" class="lock-key" data-k="2">2</button>
@@ -1209,6 +1209,7 @@ window.GAMSSI_LOCK = {
       lockEl.classList.add('opening');
       window.setTimeout(function () {
         lockEl.style.display = 'none';
+        document.body.classList.add('booted');
       }, 300);
     }
   }

@@ -525,156 +525,7 @@ window.GAMSSI_LOCK = {
   }
   .watch li b{color:var(--ink); font-weight:700;}
 
-  /* ---------- Memo widget ---------- */
-  .memo{
-    grid-column:span 12;
-    background:linear-gradient(180deg, #fffef8, #fffdf2);
-    box-shadow:
-      0 1px 0 rgba(255,255,255,.95) inset,
-      0 3px 5px rgba(150,120,50,.05),
-      0 20px 40px -18px rgba(120,95,35,.22);
-  }
-  .memo::before{
-    content:"";
-    position:absolute; top:-10px; left:50%;
-    width:104px; height:22px;
-    transform:translateX(-50%) rotate(-1.4deg);
-    background:rgba(247,230,178,.85);
-    border-radius:3px;
-    box-shadow:0 2px 4px rgba(150,120,50,.14);
-    pointer-events:none;
-  }
-  .memo-head{
-    display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between;
-    gap:10px 16px; margin-bottom:14px;
-  }
-  .memo-title{display:flex; align-items:center; gap:10px;}
-  .memo-title h3{font-size:17px;}
-  .memo-count{
-    font-size:12px; color:var(--ink-soft);
-    background:#fffdf2; border:1px solid var(--line);
-    border-radius:999px; padding:3px 10px;
-  }
-  .memo-add{display:flex; gap:9px; margin-bottom:12px;}
-  .memo-add input{
-    flex:1; min-width:0;
-    font:inherit; font-size:14px;
-    color:var(--ink);
-    padding:11px 14px;
-    border:1px solid var(--line);
-    border-radius:14px;
-    background:#fff;
-    outline:none;
-    box-shadow:0 1px 2px rgba(150,120,50,.06) inset;
-    transition:border-color .15s, box-shadow .15s;
-  }
-  .memo-add input::placeholder{color:var(--ink-faint);}
-  .memo-add input:focus{
-    border-color:var(--coral);
-    box-shadow:0 0 0 3px rgba(224,85,63,.13);
-  }
-  .memo-add button{
-    flex:0 0 auto;
-    font:inherit; font-size:14px; font-weight:750;
-    color:#fff;
-    background:linear-gradient(150deg, #f2876f, var(--coral) 60%, var(--coral-deep));
-    border:0; border-radius:14px;
-    padding:11px 20px;
-    cursor:pointer;
-    box-shadow:0 6px 14px rgba(196,66,46,.18);
-    transition:transform .1s, box-shadow .15s;
-  }
-  .memo-add button:hover{box-shadow:0 8px 18px rgba(196,66,46,.26);}
-  .memo-add button:active{transform:translateY(1px) scale(.99);}
-
-  .memo-list{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:7px;}
-  .memo-item{
-    display:flex; align-items:flex-start; gap:11px;
-    padding:10px 12px;
-    background:#fff;
-    border:1px solid var(--line);
-    border-radius:14px;
-    box-shadow:0 1px 0 rgba(255,255,255,.9) inset, 0 2px 6px -2px rgba(150,120,50,.14);
-    animation:rise .18s ease-out;
-  }
-  @keyframes rise{from{opacity:0; transform:translateY(-3px);} to{opacity:1; transform:none;}}
-
-  .check{
-    appearance:none; -webkit-appearance:none;
-    flex:0 0 20px; width:20px; height:20px;
-    margin:2px 0 0;
-    border:1.8px solid #e3d2ae;
-    border-radius:7px;
-    background:#fff;
-    cursor:pointer;
-    display:grid; place-items:center;
-    transition:background .15s, border-color .15s;
-  }
-  .check:checked{background:var(--coral); border-color:var(--coral);}
-  .check:checked::after{
-    content:"";
-    width:10px; height:6px;
-    border-left:2.2px solid #fff;
-    border-bottom:2.2px solid #fff;
-    transform:rotate(-45deg) translateY(-1px);
-  }
-  .check:focus-visible{outline:2px solid var(--coral); outline-offset:2px;}
-
-  .memo-text{
-    flex:1; min-width:0;
-    font-size:14px;
-    word-break:break-word;
-    padding-top:1px;
-    cursor:pointer;
-  }
-  .memo-item.done .memo-text{
-    color:var(--ink-faint);
-    text-decoration:line-through;
-    text-decoration-color:#d8c7a0;
-  }
-  .del{
-    flex:0 0 auto;
-    border:0; background:transparent;
-    color:#c3b291;
-    font-size:18px; line-height:1;
-    width:28px; height:28px;
-    border-radius:9px;
-    cursor:pointer;
-    display:grid; place-items:center;
-    transition:background .15s, color .15s;
-  }
-  .del:hover{background:#fdf1e8; color:var(--coral-deep);}
-  .del:focus-visible{outline:2px solid var(--coral); outline-offset:1px;}
-
-  .memo-empty{
-    padding:26px 16px;
-    text-align:center;
-    border:1.5px dashed var(--line);
-    border-radius:16px;
-    color:var(--ink-faint);
-    font-size:13.5px;
-    background:#fffdf2;
-  }
-  .memo-empty b{display:block; color:var(--ink-soft); font-weight:700; margin-bottom:3px;}
-  .memo-foot{
-    display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between;
-    gap:8px 14px; margin-top:12px;
-  }
-  .memo-foot .save-note{font-size:11.5px; color:var(--ink-faint);}
-  .clear-done{
-    font:inherit; font-size:12px; font-weight:600;
-    color:var(--ink-soft);
-    background:transparent;
-    border:1px solid var(--line);
-    border-radius:9px;
-    padding:4px 10px;
-    cursor:pointer;
-    transition:background .15s, color .15s, border-color .15s;
-  }
-  .clear-done:hover{background:#fffdf2; color:var(--coral-deep); border-color:var(--coral-line);}
-
-  /* ---------- 순서 개편: 메모 · 진행 중인 일 · 배송 ---------- */
-  .memo-sub{margin:2px 0 0; font-size:12px; color:var(--ink-faint); line-height:1.5;}
+  /* ---------- 순서: 진행 중인 일 · 냉장고 · 배송 ---------- */
   .card h3 + .tiny{margin-top:4px;}
   .deliveries{margin-top:14px;}
 
@@ -871,7 +722,6 @@ window.GAMSSI_LOCK = {
     .stamp strong{font-size:14px;}
     .weather{padding:13px 14px;}
     .temp .big{font-size:27px;}
-    .memo-add button{padding:11px 16px;}
     .card:hover{transform:none;}
   }
 
@@ -906,10 +756,6 @@ window.GAMSSI_LOCK = {
     .today-inner{padding:15px 14px;}
     .fact{font-size:12px; padding:4px 9px;}
     .next{flex-wrap:wrap; row-gap:7px;}
-    .memo-add{gap:7px;}
-    .memo-add input{font-size:13.5px; padding:10px 12px;}
-    .memo-add button{padding:10px 15px;}
-    .memo-title h3{font-size:16px;}
     .deliveries{grid-template-columns:1fr;}
     footer .made{flex-wrap:wrap;}
   }
@@ -1121,50 +967,22 @@ window.GAMSSI_LOCK = {
     </div>
   </section>
 
-  <!-- ================= 1. 오늘·내일 할 일 & 장보기 메모 ================= -->
-  <section class="section" aria-labelledby="memo-title">
+  <!-- ================= 1. 진행 중인 일 ================= -->
+  <section class="section" aria-labelledby="watch-title">
     <div class="section-head">
-      <span class="sec-ico" aria-hidden="true">✏️</span>
-      <h2 id="memo-title">오늘·내일 할 일 &amp; 장보기 메모</h2>
+      <span class="sec-ico gold" aria-hidden="true">🔎</span>
+      <h2 id="watch-title">진행 중인 일</h2>
       <div class="rule"></div>
-      <span class="count">이 기기에 저장</span>
+      <span class="count" id="ongoingCount">0</span>
     </div>
 
-    <div class="grid">
-      <article class="card memo">
-        <div class="memo-head">
-          <div class="memo-title">
-            <div class="icon" aria-hidden="true">📝</div>
-            <div>
-              <h3>오늘·내일 챙길 일</h3>
-              <p class="memo-sub">할 일이든 장볼 것이든, 오늘·내일 할 것만 적어 두세요.</p>
-            </div>
-          </div>
-          <span class="memo-count" id="memoCount">남은 일 0 · 완료 0</span>
-        </div>
-
-        <form class="memo-add" id="memoForm" autocomplete="off">
-          <input id="memoInput" type="text" maxlength="160" placeholder="할 일이나 장볼 것을 적어 주세요 (예: 우산 챙기기)" aria-label="새 메모">
-          <button type="submit">추가</button>
-        </form>
-
-        <ul class="memo-list" id="memoList" aria-live="polite"></ul>
-        <div class="memo-empty" id="memoEmpty" hidden>
-          <b>아직 적어 둔 게 없어요</b>
-          오늘 챙길 일이나 장볼 것을 위에 적어 보세요.
-        </div>
-
-        <div class="memo-foot">
-          <span class="save-note">이 브라우저에만 저장돼요 · 다른 기기와는 공유되지 않아요</span>
-          <button type="button" class="clear-done" id="clearDone">완료한 항목 지우기</button>
-        </div>
-      </article>
-    </div>
+    <!-- data/daily.json 의 ongoing 으로 채워집니다 -->
+    <div class="grid" id="ongoingGrid"></div>
   </section>
 
   <div class="data-error" id="dataError" hidden role="status">오늘 데이터를 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.</div>
 
-  <!-- ================= 1-C. 우리 집 냉장고 & 장보기 ================= -->
+  <!-- ================= 2. 우리 집 냉장고 & 장보기 ================= -->
   <section class="section" aria-labelledby="pantry-title" id="pantrySection">
     <div class="section-head">
       <span class="sec-ico sage" aria-hidden="true">🧊</span>
@@ -1206,20 +1024,7 @@ window.GAMSSI_LOCK = {
     </div>
   </section>
 
-  <!-- ================= 1-B. 진행 중인 일 ================= -->
-  <section class="section" aria-labelledby="watch-title">
-    <div class="section-head">
-      <span class="sec-ico gold" aria-hidden="true">🔎</span>
-      <h2 id="watch-title">진행 중인 일</h2>
-      <div class="rule"></div>
-      <span class="count" id="ongoingCount">0</span>
-    </div>
-
-    <!-- data/daily.json 의 ongoing 으로 채워집니다 -->
-    <div class="grid" id="ongoingGrid"></div>
-  </section>
-
-  <!-- ================= 2. 정기 챙김 & 루틴 ================= -->
+  <!-- ================= 3. 정기 챙김 & 루틴 ================= -->
   <section class="section" aria-labelledby="routine-title">
     <div class="section-head">
       <span class="sec-ico sage" aria-hidden="true">🐾</span>
@@ -1242,7 +1047,7 @@ window.GAMSSI_LOCK = {
     </div>
   </section>
 
-  <!-- ================= 3. 오늘 요약 (날씨 → 배송) ================= -->
+  <!-- ================= 4. 오늘 요약 (날씨 → 배송) ================= -->
   <section class="section" aria-labelledby="today-title">
     <div class="section-head">
       <span class="sec-ico" aria-hidden="true">🌤</span>
@@ -1724,129 +1529,6 @@ window.GAMSSI_LOCK = {
       showDataError();
     });
 
-  /* ---------- 할 일 메모 ---------- */
-  var KEY = 'gamssi.dashboard.memo.v1';
-  var listEl = document.getElementById('memoList');
-  var emptyEl = document.getElementById('memoEmpty');
-  var countEl = document.getElementById('memoCount');
-  var formEl = document.getElementById('memoForm');
-  var inputEl = document.getElementById('memoInput');
-  var clearEl = document.getElementById('clearDone');
-
-  var items = [];
-
-  function uid() {
-    return 'm' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
-  }
-
-  function load() {
-    var raw = null;
-    try { raw = window.localStorage.getItem(KEY); } catch (e) { raw = null; }
-    if (!raw) {
-      // 처음 열었을 때만 보이는 예시 항목
-      items = [
-        { id: uid(), text: '우산 챙기기 (밤부터 비)', done: false },
-        { id: uid(), text: '장보기: 두부 · 계란', done: false }
-      ];
-      save();
-      return;
-    }
-    try {
-      var parsed = JSON.parse(raw);
-      if (Array.isArray(parsed)) {
-        items = parsed.filter(function (it) {
-          return it && typeof it.text === 'string';
-        }).map(function (it) {
-          return {
-            id: typeof it.id === 'string' && it.id ? it.id : uid(),
-            text: it.text.slice(0, 160),
-            done: !!it.done
-          };
-        });
-      }
-    } catch (e) {
-      items = [];
-    }
-  }
-
-  function save() {
-    try { window.localStorage.setItem(KEY, JSON.stringify(items)); } catch (e) { /* 저장 불가 시 화면만 유지 */ }
-  }
-
-  function render() {
-    listEl.textContent = '';
-
-    items.forEach(function (it) {
-      var li = document.createElement('li');
-      li.className = 'memo-item' + (it.done ? ' done' : '');
-      li.setAttribute('data-id', it.id);
-
-      var cb = document.createElement('input');
-      cb.type = 'checkbox';
-      cb.className = 'check';
-      cb.checked = it.done;
-      cb.setAttribute('aria-label', it.text);
-      cb.addEventListener('change', function () {
-        it.done = cb.checked;
-        save();
-        li.classList.toggle('done', it.done);
-        updateCount();
-      });
-
-      var span = document.createElement('span');
-      span.className = 'memo-text';
-      span.textContent = it.text;
-      span.addEventListener('click', function () {
-        cb.checked = !cb.checked;
-        cb.dispatchEvent(new Event('change'));
-      });
-
-      var del = document.createElement('button');
-      del.type = 'button';
-      del.className = 'del';
-      del.setAttribute('aria-label', '삭제: ' + it.text);
-      del.innerHTML = '&times;';
-      del.addEventListener('click', function () {
-        items = items.filter(function (x) { return x.id !== it.id; });
-        save();
-        render();
-      });
-
-      li.appendChild(cb);
-      li.appendChild(span);
-      li.appendChild(del);
-      listEl.appendChild(li);
-    });
-
-    emptyEl.hidden = items.length > 0;
-    updateCount();
-  }
-
-  function updateCount() {
-    var done = items.filter(function (it) { return it.done; }).length;
-    countEl.textContent = '남은 일 ' + (items.length - done) + ' · 완료 ' + done;
-    clearEl.hidden = done === 0;
-  }
-
-  formEl.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var text = inputEl.value.trim();
-    if (!text) { inputEl.focus(); return; }
-    items.unshift({ id: uid(), text: text.slice(0, 160), done: false });
-    save();
-    inputEl.value = '';
-    render();
-    inputEl.focus();
-  });
-
-  clearEl.addEventListener('click', function () {
-    items = items.filter(function (it) { return !it.done; });
-    save();
-    render();
-  });
-
-  load();
-  render();
 })();
 </script>
 <script>

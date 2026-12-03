@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T06:13:32+09:00",
-  "updated_label": "2026.12.03 오전 6:13 기준",
-  "updated_time_label": "오전 6시 13분 기준",
+  "updated_at": "2026-12-03T16:45:00+09:00",
+  "updated_label": "2026.12.03 오후 4:45 기준",
+  "updated_time_label": "오후 4시 45분 기준",
   "date_label": "2026년 12월 3일 목요일",
   "today_label": "12월 3일",
   "greeting": "오전엔 비, 낮부터 맑아져요. 우산 챙기세요 ☔",
@@ -34,6 +34,22 @@
     }
   ],
   "ongoing": [
+    {
+      "icon": "📅",
+      "tone": "gold",
+      "pill": "내일 12월 4일",
+      "title": "내일 일정 2건",
+      "items": [
+        {
+          "bold": "오전 9:00",
+          "text": "동물병원 — 호두 심장사상충약 받기"
+        },
+        {
+          "bold": "오전 11:00",
+          "text": "필라테스 수업"
+        }
+      ]
+    },
     {
       "icon": "📚",
       "tone": "",

@@ -136,7 +136,9 @@
       "next_run": "다음 2027-01-07 10:00"
     }
   ],
-  "shopping_list": [],
+  "shopping_list": [
+    "다이소 · 바지걸이"
+  ],
   "fridge": {
     "veggies": [
       "애호박",
